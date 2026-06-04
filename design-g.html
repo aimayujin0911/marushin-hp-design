@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>丸進運輸株式会社｜Design G 信頼・安全</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0c2f56; --navy2:#143b68; --navy-d:#08233f; --blue:#1d6fc4; --blue-l:#eaf2fb;
+  --red:#d12318; --green:#1f8a52; --ink:#1a2430; --muted:#5d6b7c; --line:#dde5ee;
+  --paper:#ffffff; --mist:#f3f7fc; --mist2:#e9f0f8;
+  --sans:"Noto Sans JP",system-ui,sans-serif; --serif:"Noto Serif JP",serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.85;font-size:16px;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 36px}
+.kick{font-size:12px;letter-spacing:.22em;font-weight:700;color:var(--blue);display:inline-flex;align-items:center;gap:10px}
+.kick::before{content:"";width:24px;height:2px;background:var(--blue)}
+.kick.w{color:#9ec5ee}.kick.w::before{background:#9ec5ee}
+.reveal{opacity:0;transform:translateY(22px);transition:.85s cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* utility bar */
+.util{background:var(--navy-d);color:#aebfd2}
+.util-in{display:flex;justify-content:space-between;align-items:center;height:40px;font-size:12px}
+.util a{color:#cdd9e8;margin-left:20px;transition:.2s}.util a:hover{color:#fff}
+.util .tel{font-weight:700;color:#fff;letter-spacing:.04em}
+
+/* header */
+header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+.logo{height:30px}
+.nav-links{display:flex;align-items:center;gap:30px;font-size:14.5px;font-weight:500}
+.nav-links a{color:#2a3a4c;padding:6px 0;border-bottom:2px solid transparent;transition:.2s}
+.nav-links a:hover{color:var(--navy);border-color:var(--blue)}
+.nav-cta{background:var(--red);color:#fff;font-weight:700;font-size:14px;padding:12px 22px;border-radius:4px;transition:.2s}
+.nav-cta:hover{background:#a81b12}
+
+/* hero */
+.hero{position:relative;background:var(--navy);color:#fff;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('assets/center.jpg') center/cover;opacity:.26}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,var(--navy) 40%,rgba(12,47,86,.55))}
+.hero-in{position:relative;padding:96px 0 0}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center;min-height:480px}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:56px;line-height:1.32;letter-spacing:.02em;margin:22px 0 24px}
+.hero h1 .b{color:#7db8f0}
+.hero p.lead{font-size:16.5px;color:#cdd9e8;max-width:30em;line-height:2}
+.hero-actions{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:15px;padding:16px 28px;border-radius:4px;transition:.2s}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:#a81b12}
+.btn-out{border:1px solid rgba(255,255,255,.4);color:#fff}.btn-out:hover{background:rgba(255,255,255,.1)}
+/* trust badges in hero */
+.hero-badges{display:flex;flex-direction:column;gap:14px}
+.tbadge{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:8px;padding:18px 22px;display:flex;align-items:center;gap:18px;backdrop-filter:blur(4px)}
+.tbadge .ic{width:48px;height:48px;border-radius:50%;background:rgba(125,184,240,.18);display:grid;place-items:center;flex-shrink:0}
+.tbadge .ic svg{width:26px;height:26px;stroke:#7db8f0;fill:none;stroke-width:1.7}
+.tbadge .tt{font-weight:700;font-size:15px}
+.tbadge .td{font-size:12px;color:#aebfd2}
+
+/* assurance strip */
+.assure{background:var(--mist);border-bottom:1px solid var(--line)}
+.assure-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.acell{padding:34px 28px;border-right:1px solid var(--line);display:flex;align-items:center;gap:18px}
+.acell:last-child{border-right:none}
+.acell .av{font-family:var(--serif);font-weight:900;font-size:40px;line-height:1;color:var(--navy);display:flex;align-items:baseline;gap:3px}
+.acell .av small{font-size:14px;font-family:var(--sans);font-weight:700;color:var(--muted)}
+.acell .al{font-size:12.5px;color:var(--muted);line-height:1.5}
+
+/* section */
+section{padding:108px 0}
+.shead{text-align:center;max-width:720px;margin:0 auto 60px}
+.shead h2{font-family:var(--serif);font-weight:900;font-size:40px;line-height:1.4;margin-top:14px}
+.shead h2 .b{color:var(--blue)}
+.shead p{color:var(--muted);margin-top:16px;font-size:15px}
+
+/* safety feature */
+.safety{background:var(--paper)}
+.safety-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.safety-photo{border-radius:10px;overflow:hidden;position:relative;box-shadow:0 30px 60px -36px rgba(12,47,86,.4)}
+.safety-photo img{width:100%;height:460px;object-fit:cover}
+.safety-photo .ov{position:absolute;left:0;bottom:0;right:0;background:linear-gradient(transparent,rgba(12,47,86,.85));padding:30px 28px 24px;color:#fff}
+.safety-photo .ov .t{font-family:var(--serif);font-weight:700;font-size:20px}
+.safety-list{display:flex;flex-direction:column;gap:0}
+.sitem{display:grid;grid-template-columns:56px 1fr;gap:20px;padding:26px 0;border-bottom:1px solid var(--line)}
+.sitem:first-child{border-top:1px solid var(--line)}
+.sitem .sn{width:48px;height:48px;border-radius:8px;background:var(--blue-l);display:grid;place-items:center;color:var(--blue);font-weight:900;font-family:var(--serif);font-size:18px}
+.sitem h3{font-family:var(--serif);font-weight:700;font-size:19px;margin-bottom:6px}
+.sitem p{font-size:13.5px;color:var(--muted);line-height:1.85}
+
+/* certifications */
+.certs{background:var(--mist)}
+.cert-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.cert{background:#fff;border:1px solid var(--line);border-radius:10px;padding:30px 26px;text-align:center;transition:.25s}
+.cert:hover{box-shadow:0 20px 44px -28px rgba(12,47,86,.4);transform:translateY(-4px)}
+.cert .seal{width:74px;height:74px;border-radius:50%;border:3px solid var(--navy);display:grid;place-items:center;margin:0 auto 16px;color:var(--navy);font-family:var(--serif);font-weight:900;font-size:13px;line-height:1.1;position:relative}
+.cert.green .seal{border-color:var(--green);color:var(--green)}
+.cert .ct{font-weight:700;font-size:15px;margin-bottom:4px}
+.cert .cd{font-size:12px;color:var(--muted)}
+
+/* network / scale */
+.scale{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.scale .shead h2{color:#fff}.scale .shead p{color:#aebfd2}
+.scale-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.scell{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);border-radius:10px;padding:34px 30px}
+.scell .sv{font-family:var(--serif);font-weight:900;font-size:54px;line-height:1;color:#7db8f0;display:flex;align-items:baseline;gap:4px}
+.scell .sv small{font-size:17px;font-family:var(--sans);color:#cdd9e8}
+.scell .st{font-weight:700;font-size:16px;margin:12px 0 6px}
+.scell .sd{font-size:13px;color:#aebfd2}
+
+/* business */
+.biz-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.bcard{border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:.25s}
+.bcard:hover{box-shadow:0 22px 46px -28px rgba(12,47,86,.4);transform:translateY(-4px)}
+.bcard .bimg{height:160px;overflow:hidden}
+.bcard .bimg img{width:100%;height:100%;object-fit:cover}
+.bcard .bbody{padding:26px 26px 28px}
+.bcard .bn{font-size:12px;letter-spacing:.1em;color:var(--blue);font-weight:700}
+.bcard h3{font-family:var(--serif);font-weight:700;font-size:21px;margin:6px 0 12px}
+.bcard ul{list-style:none;font-size:13.5px;color:var(--muted)}
+.bcard li{padding:5px 0 5px 16px;position:relative}
+.bcard li::before{content:"";position:absolute;left:0;top:14px;width:6px;height:6px;background:var(--blue);border-radius:50%}
+
+/* recruit */
+.recruit{background:var(--mist)}
+.rec-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.rec-photo{border-radius:10px;overflow:hidden;position:relative;box-shadow:0 30px 60px -36px rgba(12,47,86,.4)}
+.rec-photo img{width:100%;height:420px;object-fit:cover}
+.rec-text h2{font-family:var(--serif);font-weight:900;font-size:32px;line-height:1.5;margin:14px 0 18px}
+.rec-text .rl{color:var(--muted);font-size:14.5px;margin-bottom:28px}
+.rfeats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:30px}
+.rfeat{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px 20px}
+.rfeat .rt{font-weight:700;font-size:14.5px;margin-bottom:3px}
+.rfeat .rd{font-size:12px;color:var(--muted)}
+
+/* news */
+.news-list{max-width:880px;margin:0 auto;border-top:2px solid var(--navy)}
+.nitem{display:flex;align-items:center;gap:26px;padding:22px 6px;border-bottom:1px solid var(--line);transition:.2s}
+.nitem:hover{background:var(--mist);padding-left:14px}
+.nitem time{font-family:var(--serif);font-size:14px;color:var(--muted);width:100px;flex-shrink:0}
+.nitem .cat{font-size:11px;font-weight:700;color:#fff;background:var(--blue);padding:4px 12px;border-radius:3px;flex-shrink:0}
+.nitem .t{font-size:15px;font-weight:500}
+
+/* cta */
+.cta{background:var(--navy-d);color:#fff;text-align:center}
+.cta h2{font-family:var(--serif);font-weight:900;font-size:38px;line-height:1.5;margin-bottom:16px}
+.cta p{color:#aebfd2;margin-bottom:34px}
+.cta-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.cta .btn-white{background:#fff;color:var(--navy)}.cta .btn-white:hover{background:var(--blue-l)}
+
+/* footer */
+footer{background:var(--navy-d);color:#9fb0c4;padding:0 0 34px;font-size:13.5px;border-top:1px solid rgba(255,255,255,.08)}
+.foot-top{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:46px;padding:60px 0 44px;border-bottom:1px solid rgba(255,255,255,.1)}
+.foot-logo{height:28px;margin-bottom:18px}
+.foot-col h4{color:#fff;font-size:13px;letter-spacing:.08em;margin-bottom:14px;font-weight:700}
+.foot-col a{display:block;padding:5px 0;color:#bccbdc;transition:.2s}.foot-col a:hover{color:#fff}
+.foot-bottom{padding-top:26px;display:flex;justify-content:space-between;color:#6d7e92;font-size:12px}
+
+@media(max-width:980px){
+  .hero-grid,.safety-grid,.rec-grid{grid-template-columns:1fr}
+  .assure-grid,.cert-grid,.biz-grid,.scale-grid{grid-template-columns:repeat(2,1fr)}
+  .acell:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .hero h1{font-size:40px}.util-in a:not(.tel){display:none}
+}
+</style>
+</head>
+<body data-screen-label="Design G 信頼安全">
+
+<div class="util">
+  <div class="wrap util-in">
+    <span>丸進運輸株式会社 ／ 安全・品質を最優先する総合物流</span>
+    <span><span class="tel">TEL 072-782-5553</span><a href="#">企業情報</a><a href="#">採用</a><a href="#">お問い合わせ</a></span>
+  </div>
+</div>
+
+<header>
+  <div class="wrap nav">
+    <img src="uploads/logo.png" class="logo" alt="丸進運輸株式会社">
+    <nav class="nav-links">
+      <a href="#safety">安全への取り組み</a><a href="#certs">認証・実績</a><a href="#scale">事業規模</a><a href="#biz">事業案内</a><a href="#recruit">採用</a>
+    </nav>
+    <a href="#cta" class="nav-cta">お問い合わせ</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" style="padding:0">
+  <div class="hero-bg"></div>
+  <div class="wrap hero-in">
+    <div class="hero-grid">
+      <div>
+        <span class="kick w">SAFETY &amp; RELIABILITY ／ SINCE 1969</span>
+        <h1>安全であること。<br>それが、<span class="b">信頼</span>のすべて。</h1>
+        <p class="lead">車両500台・全国10拠点。創業55年、無事故・無違反を積み重ねてきた総合物流企業として、荷主の大切な荷物を確実にお届けします。</p>
+        <div class="hero-actions">
+          <a href="#safety" class="btn btn-red">安全への取り組み</a>
+          <a href="#scale" class="btn btn-out">事業規模を見る</a>
+        </div>
+      </div>
+      <div class="hero-badges">
+        <div class="tbadge"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div><div><div class="tt">安全性優良事業所「Gマーク」認定</div><div class="td">全国貨物自動車運送適正化事業</div></div></div>
+        <div class="tbadge"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></div><div><div class="tt">ISO・品質マネジメント体制</div><div class="td">温度管理・品質保証の標準化</div></div></div>
+        <div class="tbadge"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M21 7v5h-5"/></svg></div><div><div class="tt">グループ売上 146億円</div><div class="td">堅実経営による安定基盤</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ASSURANCE -->
+<div class="assure">
+  <div class="wrap">
+    <div class="assure-grid">
+      <div class="acell"><div class="av">55<small>年</small></div><div class="al">創業からの<br>無事故への歩み</div></div>
+      <div class="acell"><div class="av">500<small>台</small></div><div class="al">全国を支える<br>保有車両</div></div>
+      <div class="acell"><div class="av">10<small>拠点</small></div><div class="al">茨城〜四国の<br>事業ネットワーク</div></div>
+      <div class="acell"><div class="av">600<small>名</small></div><div class="al">プロドライバー<br>を含む従業員</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SAFETY -->
+<section class="safety" id="safety">
+  <div class="wrap">
+    <div class="shead reveal">
+      <span class="kick">OUR COMMITMENT TO SAFETY</span>
+      <h2>「安全」は、最大の<span class="b">サービス品質</span>。</h2>
+      <p>事故ゼロは、荷主の信頼とドライバーの誇りを守る、丸進の最優先事項です。</p>
+    </div>
+    <div class="safety-grid">
+      <div class="safety-photo reveal"><img src="assets/fleet-row.jpg" alt="車両基地"><div class="ov"><div class="t">日々の点検が、無事故を支える。</div></div></div>
+      <div class="safety-list reveal">
+        <div class="sitem"><div class="sn">01</div><div><h3>デジタコ・ドラレコによる運行管理</h3><p>全車両にデジタルタコグラフとドライブレコーダーを搭載。運転状況を可視化し、安全運転を組織的に管理します。</p></div></div>
+        <div class="sitem"><div class="sn">02</div><div><h3>定期的な安全教育・点呼の徹底</h3><p>出庫前後のアルコールチェックと対面点呼、定例の安全大会を実施。ヒヤリハットを全社で共有します。</p></div></div>
+        <div class="sitem"><div class="sn">03</div><div><h3>自社整備工場による車両管理</h3><p>自動車整備事業部を擁し、車両のコンディションを自社で維持。「止まらない・壊れない」を支えます。</p></div></div>
+        <div class="sitem"><div class="sn">04</div><div><h3>温度管理による品質保証</h3><p>冷蔵・冷凍車の温度を記録・監視し、食品の鮮度と品質を輸送中も守り抜きます。</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="certs" id="certs">
+  <div class="wrap">
+    <div class="shead reveal">
+      <span class="kick">CERTIFICATIONS &amp; TRACK RECORD</span>
+      <h2>第三者が認める、<span class="b">確かな品質。</span></h2>
+    </div>
+    <div class="cert-grid reveal">
+      <div class="cert green"><div class="seal">G<br>マーク</div><div class="ct">安全性優良事業所</div><div class="cd">Gマーク認定</div></div>
+      <div class="cert"><div class="seal">ISO</div><div class="ct">品質マネジメント</div><div class="cd">標準化された運用体制</div></div>
+      <div class="cert green"><div class="seal">SDGs</div><div class="ct">働きやすい職場認証</div><div class="cd">SDGs宣言を取得</div></div>
+      <div class="cert"><div class="seal">直接<br>契約</div><div class="ct">大手食品メーカー</div><div class="cd">全国拠点で唯一の本社直接契約</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SCALE -->
+<section class="scale" id="scale">
+  <div class="wrap">
+    <div class="shead reveal">
+      <span class="kick w">OUR SCALE</span>
+      <h2>大手に伍する、事業規模。</h2>
+      <p>「地場の運送会社」ではありません。全国網と多角事業を擁する、総合物流企業です。</p>
+    </div>
+    <div class="scale-grid reveal">
+      <div class="scell"><div class="sv">146<small>億円</small></div><div class="st">グループ売上（直近）</div><div class="sd">堅実経営による安定した財務基盤。次の目標は1,000億円。</div></div>
+      <div class="scell"><div class="sv">52,800<small>㎡</small></div><div class="st">大阪物流センター</div><div class="sd">大型車約120台、太陽光・洗車・給油を完備した旗艦拠点。</div></div>
+      <div class="scell"><div class="sv">約7<small>割</small></div><div class="st">冷蔵・冷凍対応車</div><div class="sd">食品・低温物流に強い、温度管理された車両群。</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BUSINESS -->
+<section id="biz">
+  <div class="wrap">
+    <div class="shead reveal">
+      <span class="kick">BUSINESS</span>
+      <h2>運ぶだけでは、終わらない。</h2>
+      <p>運送・物流・建設工事まで、グループ内で一貫対応します。</p>
+    </div>
+    <div class="biz-grid reveal">
+      <div class="bcard"><div class="bimg"><img src="assets/fleet-hero.jpg" alt="運送"></div><div class="bbody"><div class="bn">01 ／ TRANSPORT</div><h3>運送事業</h3><ul><li>一般輸送 ／ 軽貨物</li><li>ネットワーク事業部</li><li>冷蔵・冷凍輸送</li></ul></div></div>
+      <div class="bcard"><div class="bimg"><img src="assets/warehouse-worker.jpg" alt="物流"></div><div class="bbody"><div class="bn">02 ／ LOGISTICS</div><h3>物流事業</h3><ul><li>花卉物流 ／ 物流倉庫</li><li>国際事業部</li><li>全国の自社倉庫網</li></ul></div></div>
+      <div class="bcard"><div class="bimg"><img src="assets/washer.jpg" alt="建設・整備"></div><div class="bbody"><div class="bn">03 ／ CONSTRUCTION</div><h3>建設・工事・その他</h3><ul><li>建設 ／ 重量機工</li><li>自動車整備 ／ 環境衛生</li><li>旅客 ／ 安全管理室</li></ul></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- RECRUIT -->
+<section class="recruit" id="recruit">
+  <div class="wrap rec-grid">
+    <div class="rec-photo reveal"><img src="assets/driver-portrait.jpg" alt="ドライバー"></div>
+    <div class="rec-text reveal">
+      <span class="kick">RECRUIT</span>
+      <h2>安全を担うのは、<br>誇りを持つ人。</h2>
+      <p class="rl">2024年問題に、採用と育成で備えます。安心して長く働ける環境こそ、安定供給力の源です。</p>
+      <div class="rfeats">
+        <div class="rfeat"><div class="rt">外国人ドライバー採用</div><div class="rd">特定技能・技能実習等に対応</div></div>
+        <div class="rfeat"><div class="rt">免許取得支援制度</div><div class="rd">3年継続勤務で免許代を返金</div></div>
+        <div class="rfeat"><div class="rt">家賃補助</div><div class="rd">入社半年の住まいサポート</div></div>
+        <div class="rfeat"><div class="rt">働きやすい職場認証</div><div class="rd">SDGs宣言・認証を取得</div></div>
+      </div>
+      <a href="#" class="btn btn-red">採用情報を見る</a>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section id="news">
+  <div class="wrap">
+    <div class="shead reveal"><span class="kick">NEWS</span><h2>お知らせ</h2></div>
+    <div class="news-list reveal">
+      <a class="nitem"><time>2026.05.18</time><span class="cat">イベント</span><span class="t">ハコプロ セミナー＆交流会に参加しました</span></a>
+      <a class="nitem"><time>2025.12.18</time><span class="cat">お知らせ</span><span class="t">第12回 丸進グループ ゴルフ大会を開催しました</span></a>
+      <a class="nitem"><time>2025.10.01</time><span class="cat">採用</span><span class="t">外国人ドライバー採用に関する説明会のご案内</span></a>
+      <a class="nitem"><time>2025.06.01</time><span class="cat">事業</span><span class="t">大阪物流センターの稼働状況についてご報告します</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="cta">
+  <div class="wrap">
+    <span class="kick w" style="justify-content:center">CONTACT</span>
+    <h2 style="margin-top:14px">安全・確実な物流は、丸進へ。</h2>
+    <p>運送・保管・重量物・建設のご相談は、ワンストップで承ります。</p>
+    <div class="cta-actions">
+      <a href="#" class="btn btn-white">お問い合わせフォーム</a>
+      <a href="#" class="btn btn-out">TEL 072-782-5553</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <img src="assets/logo-white.png" class="foot-logo" alt="丸進運輸株式会社">
+        <div style="line-height:1.9;color:#8a9bb0">〒664-0842　兵庫県伊丹市森本8丁目104番地<br>TEL 072-782-5553 ／ FAX 072-782-5554<br>創業1969年 ／ 資本金1億円 ／ 従業員600名</div>
+      </div>
+      <div class="foot-col"><h4>事業案内</h4><a href="#">運送事業</a><a href="#">物流事業</a><a href="#">建設・工事</a><a href="#">国際事業</a></div>
+      <div class="foot-col"><h4>会社情報</h4><a href="#">会社概要</a><a href="#">安全への取り組み</a><a href="#">採用情報</a><a href="#">お問い合わせ</a></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 MARUSHIN TRANSPORTATION Co., Ltd.</span><span>Design G — Trust &amp; Safety</span></div>
+  </div>
+</footer>
+
+<script>
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+</script>
+</body>
+</html>

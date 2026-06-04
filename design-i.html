@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>丸進運輸株式会社｜Design I 雄大・歴史の重み</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0b0a08; --black2:#141210; --stone:#1c1a16; --gold:#b89248; --gold-l:#d8b876;
+  --cream:#efe9dd; --cream2:#c9c1b1; --muted:#8a8275; --red:#c0392e;
+  --line:rgba(184,146,72,.28);
+  --mincho:"Shippori Mincho B1",serif; --cor:"Cormorant Garamond",serif; --sans:"Noto Sans JP",system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-weight:300;color:var(--cream);background:var(--black);line-height:2;font-size:16px;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1280px;margin:0 auto;padding:0 44px}
+.cor{font-family:var(--cor)}
+.gold{color:var(--gold-l)}
+.lbl{font-family:var(--cor);font-style:italic;font-size:17px;letter-spacing:.04em;color:var(--gold-l)}
+.lbl-en{font-size:11px;letter-spacing:.4em;color:var(--gold);text-transform:uppercase;font-weight:400}
+.reveal{opacity:0;transform:translateY(34px);transition:1.3s cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1;transform:none}
+.gline{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.5}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:60;transition:.6s;padding:0}
+header.solid{background:rgba(11,10,8,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:96px}
+.logo{height:28px}
+.nav-links{display:flex;align-items:center;gap:34px;font-size:13px;font-weight:400;letter-spacing:.1em}
+.nav-links a{color:var(--cream2);transition:.3s}.nav-links a:hover{color:var(--gold-l)}
+.nav-cta{font-family:var(--cor);font-style:italic;font-size:15px;border:1px solid var(--gold);color:var(--gold-l);padding:10px 24px;transition:.3s}
+.nav-cta:hover{background:var(--gold);color:var(--black)}
+
+/* hero — monumental */
+.hero{position:relative;height:100vh;min-height:720px;overflow:hidden;display:flex;align-items:center}
+.hero-media{position:absolute;inset:0}
+.hero-media img{width:100%;height:100%;object-fit:cover;filter:brightness(.42) sepia(.3) contrast(1.05);transform:scale(1.06);animation:slowzoom 22s ease-out forwards}
+@keyframes slowzoom{to{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.hero-media img{animation:none;transform:none}}
+.hero-media::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,transparent 20%,rgba(11,10,8,.7) 100%),linear-gradient(180deg,rgba(11,10,8,.6),transparent 30%,rgba(11,10,8,.5) 80%,var(--black))}
+.hero-year{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:var(--cor);font-weight:500;font-size:46vh;line-height:1;color:rgba(184,146,72,.07);pointer-events:none;user-select:none;white-space:nowrap}
+.hero-content{position:relative;text-align:center;width:100%}
+.hero-content .lbl-en{display:block;margin-bottom:30px}
+.hero h1{font-family:var(--mincho);font-weight:700;font-size:92px;line-height:1.32;letter-spacing:.08em;text-shadow:0 4px 40px rgba(0,0,0,.5)}
+.hero h1 .g{color:var(--gold-l)}
+.hero .hsub{font-size:16px;color:var(--cream2);margin-top:30px;letter-spacing:.1em;font-weight:300}
+.hero-rule{width:1px;height:70px;background:linear-gradient(var(--gold),transparent);margin:40px auto 0}
+.scrolltext{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);font-family:var(--cor);font-style:italic;font-size:14px;color:var(--gold);letter-spacing:.1em}
+
+/* manifesto */
+.manifesto{padding:160px 0;text-align:center;position:relative;background:var(--black)}
+.manifesto .big{font-family:var(--mincho);font-weight:600;font-size:46px;line-height:1.9;letter-spacing:.08em;max-width:20em;margin:0 auto}
+.manifesto .big .g{color:var(--gold-l)}
+.manifesto .by{font-family:var(--cor);font-style:italic;font-size:18px;color:var(--muted);margin-top:40px}
+
+/* numbers monument */
+.monument{padding:150px 0;background:var(--black2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mhead{text-align:center;margin-bottom:90px}
+.mhead h2{font-family:var(--mincho);font-weight:700;font-size:40px;letter-spacing:.1em;margin-top:14px}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr)}
+.mcell{text-align:center;padding:0 24px;border-right:1px solid var(--line);position:relative}
+.mcell:last-child{border-right:none}
+.mcell .mv{font-family:var(--cor);font-weight:500;font-size:96px;line-height:.9;color:var(--gold-l);letter-spacing:.01em}
+.mcell .mv small{font-family:var(--mincho);font-size:22px;color:var(--cream)}
+.mcell .ml{font-size:12px;letter-spacing:.2em;color:var(--muted);margin-top:18px;text-transform:uppercase}
+
+/* history timeline */
+.history{padding:160px 0;position:relative;overflow:hidden}
+.history .lbl-en{display:block;text-align:center}
+.history h2{font-family:var(--mincho);font-weight:700;font-size:44px;letter-spacing:.1em;text-align:center;margin:14px 0 90px}
+.timeline{position:relative;max-width:920px;margin:0 auto}
+.timeline::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(transparent,var(--gold),var(--gold),transparent);transform:translateX(-50%)}
+.tnode{display:grid;grid-template-columns:1fr 120px 1fr;align-items:center;margin-bottom:60px;position:relative}
+.tnode .yr{font-family:var(--cor);font-weight:600;font-size:34px;color:var(--gold-l);text-align:center}
+.tnode .dot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:11px;height:11px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 6px rgba(184,146,72,.15)}
+.tnode .body{padding:18px 0}
+.tnode .body h3{font-family:var(--mincho);font-weight:600;font-size:21px;margin-bottom:6px;letter-spacing:.04em}
+.tnode .body p{font-size:13.5px;color:var(--cream2);line-height:1.85;font-weight:300}
+.tnode:nth-child(odd) .body{text-align:right;padding-right:46px}
+.tnode:nth-child(odd) > div:last-child{visibility:hidden}
+.tnode:nth-child(even) .body{text-align:left;padding-left:46px;grid-column:3}
+.tnode:nth-child(even) .yr{grid-column:2}
+.tnode:nth-child(even) > .body:first-child{visibility:hidden}
+
+/* flagship monument */
+.flag{position:relative;height:90vh;min-height:640px;overflow:hidden;display:flex;align-items:flex-end}
+.flag-media{position:absolute;inset:0}
+.flag-media img{width:100%;height:100%;object-fit:cover;filter:brightness(.5) sepia(.25) contrast(1.05)}
+.flag-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(11,10,8,.9))}
+.flag-content{position:relative;padding-bottom:90px;width:100%}
+.flag-content h2{font-family:var(--mincho);font-weight:700;font-size:60px;line-height:1.3;letter-spacing:.06em;margin:18px 0 26px}
+.flag-content h2 .g{color:var(--gold-l)}
+.flag-specs{display:flex;gap:64px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:30px}
+.fspec .fv{font-family:var(--cor);font-weight:500;font-size:52px;line-height:1;color:var(--gold-l)}
+.fspec .fv small{font-family:var(--mincho);font-size:17px;color:var(--cream)}
+.fspec .fl{font-size:11px;letter-spacing:.18em;color:var(--muted);margin-top:8px;text-transform:uppercase}
+
+/* domains */
+.domains{padding:150px 0;background:var(--black2);border-top:1px solid var(--line)}
+.dom-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid var(--line);margin-top:60px}
+.dom{padding:44px 40px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center;transition:.4s}
+.dom:nth-child(odd){border-right:1px solid var(--line)}
+.dom:hover{background:var(--stone)}
+.dom .dn{font-family:var(--cor);font-weight:500;font-size:48px;color:var(--gold);opacity:.5}
+.dom h3{font-family:var(--mincho);font-weight:600;font-size:26px;letter-spacing:.04em;margin-bottom:8px}
+.dom p{font-size:13px;color:var(--cream2);font-weight:300;letter-spacing:.02em}
+
+/* gallery */
+.gal-mono{padding:150px 0}
+.gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:60px}
+.gc{position:relative;overflow:hidden;height:300px}
+.gc img{width:100%;height:100%;object-fit:cover;filter:brightness(.7) sepia(.25) contrast(1.05);transition:1.4s cubic-bezier(.16,1,.3,1)}
+.gc:hover img{filter:brightness(.85) sepia(.1);transform:scale(1.05)}
+.gc .gl{position:absolute;left:20px;bottom:16px;font-family:var(--cor);font-style:italic;font-size:16px;color:var(--gold-l);text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.gc.tall{grid-row:span 2;height:auto}
+
+/* recruit */
+.recruit{padding:150px 0;background:var(--black2);border-top:1px solid var(--line)}
+.rec-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.rec-photo{overflow:hidden;height:540px;position:relative}
+.rec-photo img{width:100%;height:100%;object-fit:cover;filter:brightness(.7) sepia(.22) contrast(1.05)}
+.rec-photo::after{content:"";position:absolute;inset:0;border:1px solid var(--line)}
+.rec-text h2{font-family:var(--mincho);font-weight:700;font-size:38px;line-height:1.5;margin:16px 0 22px;letter-spacing:.04em}
+.rec-text .rl{font-size:14.5px;color:var(--cream2);margin-bottom:34px;font-weight:300}
+.rfeats{border-top:1px solid var(--line)}
+.rfeat{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
+.rfeat .rt{font-family:var(--mincho);font-size:16px}
+.rfeat .rd{font-size:12px;color:var(--muted);text-align:right;max-width:16em}
+
+/* cta */
+.cta{padding:170px 0;text-align:center;position:relative;background:var(--black)}
+.cta .lbl-en{display:block;margin-bottom:26px}
+.cta h2{font-family:var(--mincho);font-weight:700;font-size:54px;line-height:1.5;letter-spacing:.06em;margin-bottom:20px}
+.cta h2 .g{color:var(--gold-l)}
+.cta p{color:var(--cream2);margin-bottom:46px;font-weight:300}
+.cta-actions{display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
+.lk{font-family:var(--cor);font-style:italic;font-size:17px;padding:16px 40px;border:1px solid var(--gold);transition:.3s}
+.lk.fill{background:var(--gold);color:var(--black)}.lk.fill:hover{background:var(--gold-l)}
+.lk:hover{background:var(--gold);color:var(--black)}
+
+/* footer */
+footer{background:var(--black);color:var(--muted);padding:80px 0 40px;font-size:13px;border-top:1px solid var(--line)}
+.foot-top{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:48px;padding-bottom:48px}
+.foot-logo{height:26px;margin-bottom:20px;opacity:.85}
+.foot-col h4{color:var(--gold-l);font-family:var(--cor);font-style:italic;font-size:16px;margin-bottom:16px}
+.foot-col a{display:block;padding:6px 0;color:var(--cream2);transition:.3s}.foot-col a:hover{color:var(--gold-l)}
+.foot-bottom{padding-top:30px;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--muted);font-size:11px;letter-spacing:.08em}
+
+@media(max-width:980px){
+  .hero h1{font-size:52px}.hero-year{font-size:30vh}
+  .mgrid{grid-template-columns:repeat(2,1fr);gap:50px 0}.mcell:nth-child(2){border-right:none}
+  .rec-grid,.dom-grid{grid-template-columns:1fr}.dom:nth-child(odd){border-right:none}
+  .gal-grid{grid-template-columns:1fr 1fr}
+  .manifesto .big{font-size:30px}.flag-content h2{font-size:38px}
+  .timeline::before{left:60px}
+  .tnode{grid-template-columns:60px 1fr;gap:0}
+  .tnode .yr,.tnode:nth-child(even) .yr{grid-column:1;font-size:22px}
+  .tnode .dot{left:60px}
+  .tnode .body,.tnode:nth-child(odd) .body,.tnode:nth-child(even) .body{grid-column:2;text-align:left;padding:0 0 0 30px;visibility:visible}
+  .tnode:nth-child(odd) > div:last-child,.tnode:nth-child(even) > .body:first-child{display:none}
+}
+</style>
+</head>
+<body data-screen-label="Design I 雄大歴史">
+
+<header id="hd">
+  <div class="wrap nav">
+    <img src="assets/logo-white.png" class="logo" alt="丸進運輸株式会社">
+    <nav class="nav-links">
+      <a href="#history">歩み</a><a href="#monument">規模</a><a href="#flag">物流センター</a><a href="#domains">事業</a><a href="#recruit">採用</a>
+    </nav>
+    <a href="#cta" class="nav-cta">Contact</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-media"><img src="assets/center.jpg" alt="大阪物流センター"></div>
+  <div class="hero-year cor">1969</div>
+  <div class="wrap hero-content">
+    <span class="lbl-en">Marushin Transportation ・ Since 1969</span>
+    <h1>運び続けた、<span class="g">五十五年</span>。<br>その重みが、未来を運ぶ。</h1>
+    <p class="hsub">創業より半世紀余 ── 西日本から全国へ、止まらぬ物流を。</p>
+    <div class="hero-rule"></div>
+  </div>
+  <span class="scrolltext cor">Scroll</span>
+</section>
+
+<!-- MANIFESTO -->
+<section class="manifesto">
+  <div class="wrap reveal">
+    <p class="big">「断らない」という一語を、<br>半世紀、<span class="g">運び続けてきた</span>。<br>運送から、倉庫、重量物、建設まで ──<br>荷主の困難に、最後まで応える。</p>
+    <p class="by">— 丸進運輸 経営理念</p>
+  </div>
+</section>
+
+<!-- MONUMENT NUMBERS -->
+<section class="monument" id="monument">
+  <div class="wrap">
+    <div class="mhead reveal"><span class="lbl-en">Our Scale</span><h2>数字が語る、揺るぎなき基盤。</h2></div>
+    <div class="mgrid reveal">
+      <div class="mcell"><div class="mv">146<small>億円</small></div><div class="ml">Group Sales</div></div>
+      <div class="mcell"><div class="mv">500<small>台</small></div><div class="ml">Vehicles</div></div>
+      <div class="mcell"><div class="mv">10<small>拠点</small></div><div class="ml">Bases</div></div>
+      <div class="mcell"><div class="mv">600<small>名</small></div><div class="ml">Members</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section class="history" id="history">
+  <div class="wrap">
+    <span class="lbl-en">The Path We Walked</span>
+    <h2>半世紀を超える、歩み。</h2>
+    <div class="timeline reveal">
+      <div class="tnode"><div class="body"><h3>創業</h3><p>昭和44年、兵庫の地に丸進運輸が誕生。一台のトラックから、すべては始まった。</p></div><div class="yr">1969</div><div class="dot"></div><div></div></div>
+      <div class="tnode"><div class="body"></div><div class="yr">1980s</div><div class="dot"></div><div class="body"><h3>多角化への礎</h3><p>「運んで終わり」ではない総合物流へ。倉庫・重量物へと事業領域を拡げる。</p></div></div>
+      <div class="tnode"><div class="body"><h3>低温物流の確立</h3><p>冷蔵・冷凍車を拡充。大手食品メーカーと、全国拠点で唯一の本社直接契約を結ぶ。</p></div><div class="yr">2000s</div><div class="dot"></div><div></div></div>
+      <div class="tnode"><div class="body"></div><div class="yr">2021</div><div class="dot"></div><div class="body"><h3>旗艦・大阪物流センター竣工</h3><p>敷地52,800㎡。会社の評価を一変させた、丸進の“顔”が完成する。</p></div></div>
+      <div class="tnode"><div class="body"><h3>そして、未来へ</h3><p>グループ売上146億円。次なる目標は1,000億円。四国・関東へ、歩みは続く。</p></div><div class="yr">2026</div><div class="dot"></div><div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FLAGSHIP -->
+<section class="flag" id="flag">
+  <div class="flag-media"><img src="assets/center.jpg" alt="大阪物流センター"></div>
+  <div class="wrap flag-content reveal">
+    <span class="lbl-en">Flagship ・ Osaka Logistics Center</span>
+    <h2>その威容が、<span class="g">信用</span>を物語る。</h2>
+    <div class="flag-specs">
+      <div class="fspec"><div class="fv">52,800<small>㎡</small></div><div class="fl">敷地面積</div></div>
+      <div class="fspec"><div class="fv">120<small>台</small></div><div class="fl">大型車駐車</div></div>
+      <div class="fspec"><div class="fv">2021</div><div class="fl">竣工</div></div>
+      <div class="fspec"><div class="fv cor" style="font-size:34px;align-self:center">給油・洗車・太陽光</div><div class="fl">完備設備</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DOMAINS -->
+<section class="domains" id="domains">
+  <div class="wrap">
+    <div class="mhead reveal" style="margin-bottom:0"><span class="lbl-en">Our Domains</span><h2>領域を、限定しない。</h2></div>
+    <div class="dom-grid reveal">
+      <div class="dom"><div class="dn">01</div><div><h3>運送事業</h3><p>一般輸送 ／ 軽貨物運送 ／ ネットワーク事業部</p></div></div>
+      <div class="dom"><div class="dn">02</div><div><h3>物流事業</h3><p>花卉物流 ／ 物流倉庫 ／ 国際事業部</p></div></div>
+      <div class="dom"><div class="dn">03</div><div><h3>建設・工事</h3><p>建設事業 ／ 重量機工 ／ 重量物搬出入・据付</p></div></div>
+      <div class="dom"><div class="dn">04</div><div><h3>その他</h3><p>環境衛生 ／ 自動車整備 ／ 旅客 ／ 安全管理室</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gal-mono" id="field">
+  <div class="wrap">
+    <div class="mhead reveal" style="margin-bottom:0"><span class="lbl-en">On Site</span><h2>現場に宿る、誇り。</h2></div>
+    <div class="gal-grid reveal">
+      <div class="gc tall"><img src="assets/fleet-hero.jpg" alt="車両"><span class="gl">Fleet — 全国500台</span></div>
+      <div class="gc"><img src="assets/warehouse-worker.jpg" alt="倉庫"><span class="gl">Cold Storage</span></div>
+      <div class="gc"><img src="assets/driver-cab.jpg" alt="ドライバー"><span class="gl">Driver</span></div>
+      <div class="gc"><img src="assets/fleet-row.jpg" alt="車両群"><span class="gl">Vehicle Base</span></div>
+      <div class="gc"><img src="assets/team.jpg" alt="チーム"><span class="gl">Our People</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- RECRUIT -->
+<section class="recruit" id="recruit">
+  <div class="wrap rec-grid">
+    <div class="rec-photo reveal"><img src="assets/driver-portrait.jpg" alt="ドライバー"></div>
+    <div class="rec-text reveal">
+      <span class="lbl-en">Recruit</span>
+      <h2>この歴史を、<br>次代へ運ぶ人へ。</h2>
+      <p class="rl">2024年問題に、丸進は採用と育成で備えます。止まらぬ供給力は、荷主にとっての安心。人を大切にする制度が、その土台です。</p>
+      <div class="rfeats">
+        <div class="rfeat"><span class="rt">外国人ドライバー採用</span><span class="rd">特定技能・技能実習等に対応</span></div>
+        <div class="rfeat"><span class="rt">免許取得支援制度</span><span class="rd">3年継続勤務で免許代を返金</span></div>
+        <div class="rfeat"><span class="rt">家賃補助</span><span class="rd">入社半年の住まいサポート</span></div>
+        <div class="rfeat"><span class="rt">働きやすい職場認証</span><span class="rd">SDGs宣言・認証を取得</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="cta">
+  <div class="wrap reveal">
+    <span class="lbl-en">Contact</span>
+    <h2>その荷物に、<span class="g">五十五年の重み</span>を。</h2>
+    <p>運送・保管・重量物・建設のご相談は、ワンストップで承ります。</p>
+    <div class="cta-actions">
+      <a href="#" class="lk fill">お問い合わせフォーム</a>
+      <a href="#" class="lk">TEL 072-782-5553</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <img src="assets/logo-white.png" class="foot-logo" alt="丸進運輸株式会社">
+        <div style="line-height:2;color:var(--muted)">〒664-0842　兵庫県伊丹市森本8丁目104番地<br>TEL 072-782-5553 ／ FAX 072-782-5554<br>創業 昭和44年（1969年）／ 資本金1億円 ／ 従業員600名</div>
+      </div>
+      <div class="foot-col"><h4>Business</h4><a href="#">運送事業</a><a href="#">物流事業</a><a href="#">建設・工事</a><a href="#">国際事業</a></div>
+      <div class="foot-col"><h4>Company</h4><a href="#">会社概要</a><a href="#">沿革</a><a href="#">採用情報</a><a href="#">お問い合わせ</a></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 MARUSHIN TRANSPORTATION Co., Ltd.</span><span>Design I — Majestic / Heritage</span></div>
+  </div>
+</footer>
+
+<script>
+var hd=document.getElementById('hd');
+window.addEventListener('scroll',function(){hd.classList.toggle('solid',window.scrollY>40);});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+</script>
+</body>
+</html>

@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>丸進運輸株式会社｜Design D 昭和レトロ・運輸便</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@500;700&family=Oswald:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --kraft:#e7dcc4; --kraft2:#ddd0b4; --card:#f3ecdb; --ink:#2c2418; --ink2:#4a3f2c;
+  --red:#c8312a; --red-d:#a3201b; --navy:#1f3148; --mustard:#c89a3c; --line:#cdbf9f;
+  --kaisei:"Kaisei Decol",serif; --os:"Oswald",sans-serif; --sans:"Noto Sans JP",system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--kraft);line-height:1.85;font-size:16px;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(rgba(120,100,60,.05) 1px,transparent 1px);background-size:5px 5px}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 36px}
+.os{font-family:var(--os)}
+.reveal{opacity:0;transform:translateY(22px);transition:.9s cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1;transform:none}
+.stamp{font-family:var(--os);font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--red);border:2px solid var(--red);border-radius:3px;padding:5px 12px;font-size:12px;display:inline-block;transform:rotate(-2deg);white-space:nowrap}
+
+/* header */
+header{position:sticky;top:0;z-index:60;background:var(--kraft);border-bottom:3px double var(--ink)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+.brand{display:flex;align-items:center;gap:16px}
+.logo{height:28px}
+.brand .est{font-family:var(--os);font-size:11px;letter-spacing:.2em;color:var(--ink2);border-left:1px solid var(--line);padding-left:16px;line-height:1.3}
+.nav-links{display:flex;align-items:center;gap:26px;font-family:var(--kaisei);font-weight:500;font-size:14px}
+.nav-links a{transition:.2s;border-bottom:2px solid transparent;padding-bottom:2px}
+.nav-links a:hover{border-color:var(--red);color:var(--red)}
+.nav-cta{font-family:var(--os);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:12px;background:var(--ink);color:var(--kraft);padding:11px 18px;border-radius:3px;transition:.2s}
+.nav-cta:hover{background:var(--red)}
+
+/* hero — ticket / parcel label */
+.hero{padding:56px 0 70px}
+.ticket{background:var(--card);border:2px solid var(--ink);border-radius:6px;position:relative;overflow:hidden;box-shadow:8px 8px 0 rgba(44,36,24,.16)}
+.ticket::before{content:"";position:absolute;left:62%;top:0;bottom:0;border-left:2px dashed var(--line)}
+.ticket-grid{display:grid;grid-template-columns:62% 38%}
+.tk-main{padding:46px 48px}
+.tk-top{display:flex;align-items:center;gap:14px;margin-bottom:22px;flex-wrap:wrap}
+.tk-route{font-family:var(--os);font-weight:500;font-size:13px;letter-spacing:.12em;color:var(--ink2);text-transform:uppercase}
+.tk-h1{font-family:var(--kaisei);font-weight:700;font-size:58px;line-height:1.32;letter-spacing:.01em}
+.tk-h1 .red{color:var(--red)}
+.tk-sub{font-size:15px;color:var(--ink2);margin-top:18px;max-width:28em;line-height:2}
+.tk-actions{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{font-family:var(--os);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:13px;padding:14px 26px;border-radius:3px;transition:.2s;display:inline-flex;align-items:center;gap:9px}
+.btn-red{background:var(--red);color:#fff;box-shadow:3px 3px 0 var(--ink)}
+.btn-red:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn-out{border:2px solid var(--ink);color:var(--ink)}
+.btn-out:hover{background:var(--ink);color:var(--kraft)}
+.tk-stub{padding:36px 30px;background:repeating-linear-gradient(45deg,transparent,transparent 9px,rgba(200,49,42,.04) 9px,rgba(200,49,42,.04) 18px)}
+.postmark{width:130px;height:130px;border:2.5px solid var(--red);border-radius:50%;display:grid;place-items:center;text-align:center;color:var(--red);transform:rotate(-9deg);margin:0 auto 20px;opacity:.9}
+.postmark .pm-top{font-family:var(--os);font-weight:600;font-size:11px;letter-spacing:.2em}
+.postmark .pm-big{font-family:var(--kaisei);font-weight:700;font-size:30px;line-height:1}
+.postmark .pm-bot{font-family:var(--os);font-size:10px;letter-spacing:.16em}
+.stub-rows{border-top:1px dashed var(--line)}
+.stub-row{display:flex;justify-content:space-between;align-items:baseline;padding:11px 0;border-bottom:1px dashed var(--line);font-family:var(--os)}
+.stub-row .k{font-size:11px;letter-spacing:.1em;color:var(--ink2);text-transform:uppercase}
+.stub-row .v{font-family:var(--kaisei);font-weight:700;font-size:20px}
+
+/* facts row */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
+.fchip{background:var(--card);border:2px solid var(--ink);border-radius:5px;padding:22px 24px;position:relative}
+.fchip .perf{position:absolute;top:8px;right:10px;font-family:var(--os);font-size:10px;color:var(--line);letter-spacing:.1em}
+.fchip .fv{font-family:var(--kaisei);font-weight:700;font-size:42px;line-height:1;display:flex;align-items:baseline;gap:3px}
+.fchip .fv small{font-size:15px;font-family:var(--os);font-weight:600}
+.fchip .fl{font-size:12.5px;color:var(--ink2);margin-top:8px}
+
+/* section */
+section{padding:96px 0}
+.shead{display:flex;align-items:center;gap:18px;margin-bottom:48px}
+.shead .num{font-family:var(--os);font-weight:700;font-size:15px;color:#fff;background:var(--red);width:38px;height:38px;display:grid;place-items:center;border-radius:50%;flex-shrink:0}
+.shead h2{font-family:var(--kaisei);font-weight:700;font-size:36px;line-height:1.3}
+.shead .en{font-family:var(--os);font-size:12px;letter-spacing:.2em;color:var(--ink2);text-transform:uppercase;margin-left:auto}
+
+/* strengths — stamped cards */
+.str-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.scard{background:var(--card);border:2px solid var(--ink);border-radius:6px;padding:30px 28px;position:relative;box-shadow:5px 5px 0 rgba(44,36,24,.13)}
+.scard .badge{position:absolute;top:-14px;right:18px}
+.scard .sn{font-family:var(--os);font-weight:700;font-size:13px;color:var(--red);letter-spacing:.1em}
+.scard h3{font-family:var(--kaisei);font-weight:700;font-size:21px;margin:10px 0 12px;line-height:1.5}
+.scard p{font-size:13.5px;color:var(--ink2);line-height:1.95}
+.scard.wide{grid-column:span 3;display:grid;grid-template-columns:1fr 1.4fr;gap:34px;align-items:center;background:var(--navy);color:#f0e9d8;border-color:var(--navy)}
+.scard.wide h3{color:#fff;font-size:26px}
+.scard.wide p{color:#cfc6b2}
+.scard.wide .sn{color:var(--mustard)}
+
+/* flagship */
+.flag{background:var(--navy);color:#f0e9d8}
+.flag .shead h2{color:#fff}
+.flag .shead .en{color:#9fae be}
+.flag-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:46px;align-items:center}
+.flag-photo{border:3px solid #f0e9d8;border-radius:4px;overflow:hidden;position:relative;box-shadow:8px 8px 0 rgba(0,0,0,.25)}
+.flag-photo img{width:100%;height:480px;object-fit:cover;filter:sepia(.18) contrast(1.02)}
+.flag-photo .pl{position:absolute;left:0;bottom:0;background:var(--red);color:#fff;font-family:var(--os);font-weight:600;font-size:12px;letter-spacing:.1em;padding:9px 16px;text-transform:uppercase}
+.flag-text h3{font-family:var(--kaisei);font-weight:700;font-size:30px;line-height:1.4;margin-bottom:16px;color:#fff}
+.flag-text p{font-size:14px;color:#cfc6b2;line-height:2;margin-bottom:26px}
+.flag-spec{border-top:1px dashed rgba(240,233,216,.3)}
+.flag-spec .row{display:flex;justify-content:space-between;align-items:baseline;padding:13px 0;border-bottom:1px dashed rgba(240,233,216,.3);font-family:var(--os)}
+.flag-spec .k{font-size:11px;letter-spacing:.1em;color:#9faebe;text-transform:uppercase}
+.flag-spec .v{font-family:var(--kaisei);font-weight:700;font-size:22px;color:#fff}
+
+/* business — stamp list */
+.biz-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.bcard{background:var(--card);border:2px solid var(--ink);border-radius:6px;padding:26px 30px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+.bcard .bstamp{width:74px;height:74px;border:2px solid var(--red);border-radius:50%;display:grid;place-items:center;color:var(--red);transform:rotate(-6deg);text-align:center}
+.bcard .bstamp .bn{font-family:var(--os);font-weight:700;font-size:20px;line-height:1}
+.bcard .bstamp .bt{font-family:var(--os);font-size:8px;letter-spacing:.1em}
+.bcard h3{font-family:var(--kaisei);font-weight:700;font-size:21px;margin-bottom:6px}
+.bcard ul{list-style:none;font-size:13px;color:var(--ink2);display:flex;flex-wrap:wrap;gap:6px 0}
+.bcard li{position:relative;padding-right:14px;margin-right:8px}
+.bcard li:not(:last-child)::after{content:"／";position:absolute;right:0;color:var(--line)}
+
+/* gallery — photo strip with tape */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.photo{background:#fff;padding:10px 10px 40px;border:1px solid var(--line);box-shadow:4px 5px 0 rgba(44,36,24,.12);position:relative}
+.photo:nth-child(odd){transform:rotate(-1.4deg)}
+.photo:nth-child(even){transform:rotate(1.2deg)}
+.photo img{width:100%;height:170px;object-fit:cover;filter:sepia(.2) contrast(1.02)}
+.photo figcaption{font-family:var(--kaisei);font-weight:500;font-size:12.5px;text-align:center;padding-top:11px;color:var(--ink2)}
+.photo::before{content:"";position:absolute;top:-11px;left:50%;transform:translateX(-50%) rotate(-3deg);width:64px;height:22px;background:rgba(200,49,42,.22);border:1px dashed rgba(200,49,42,.4)}
+
+/* recruit */
+.recruit{background:var(--kraft2)}
+.rec-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.rec-photo{border:3px solid var(--ink);border-radius:4px;overflow:hidden;position:relative;box-shadow:7px 7px 0 rgba(44,36,24,.18)}
+.rec-photo img{width:100%;height:410px;object-fit:cover;filter:sepia(.2) contrast(1.02)}
+.rec-text h3{font-family:var(--kaisei);font-weight:700;font-size:30px;line-height:1.5;margin:8px 0 16px}
+.rec-text .rl{font-size:14px;color:var(--ink2);margin-bottom:24px}
+.rfeats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rfeat{background:var(--card);border:2px solid var(--ink);border-radius:5px;padding:16px 18px}
+.rfeat .rt{font-family:var(--kaisei);font-weight:700;font-size:14.5px;margin-bottom:3px}
+.rfeat .rd{font-size:12px;color:var(--ink2)}
+
+/* news */
+.news-list{border-top:2px solid var(--ink)}
+.nitem{display:grid;grid-template-columns:120px 110px 1fr 40px;align-items:center;gap:22px;padding:18px 6px;border-bottom:1px dashed var(--line);transition:.2s}
+.nitem:hover{background:var(--card);padding-left:14px}
+.nitem time{font-family:var(--os);font-size:14px;color:var(--ink2)}
+.nitem .cat{font-family:var(--os);font-weight:600;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--red);padding:4px 0;text-align:center;border-radius:2px}
+.nitem .t{font-family:var(--kaisei);font-weight:500;font-size:15px}
+.nitem .ar{font-family:var(--os);text-align:right;color:var(--red)}
+
+/* cta */
+.cta{background:var(--red);color:#fff;text-align:center;padding:80px 0;position:relative}
+.cta::before,.cta::after{content:"";position:absolute;left:0;right:0;height:14px;background-image:radial-gradient(circle at 9px -2px,var(--kraft) 9px,transparent 10px);background-size:18px 14px}
+.cta::before{top:0}.cta::after{bottom:0;transform:scaleY(-1)}
+.cta .stamp{color:#fff;border-color:#fff}
+.cta h2{font-family:var(--kaisei);font-weight:700;font-size:42px;line-height:1.4;margin:18px 0 14px}
+.cta p{color:#ffe2e0;margin-bottom:32px}
+.cta-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.cta .btn-red{background:#fff;color:var(--red);box-shadow:3px 3px 0 var(--red-d)}
+.cta .btn-out{border-color:#fff;color:#fff}
+.cta .btn-out:hover{background:#fff;color:var(--red)}
+
+/* footer */
+footer{background:var(--ink);color:#b7ab92;padding:60px 0 30px;font-size:13px}
+.foot-top{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:44px;padding-bottom:40px;border-bottom:1px dashed #564a36}
+.foot-logo{height:26px;margin-bottom:16px}
+.foot-col h4{color:var(--kraft);font-family:var(--os);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+.foot-col a{display:block;padding:5px 0;transition:.2s}
+.foot-col a:hover{color:var(--kraft)}
+.foot-bottom{padding-top:24px;display:flex;justify-content:space-between;color:#7a6e58;font-family:var(--os);font-size:12px;letter-spacing:.05em}
+
+@media(max-width:980px){
+  .ticket-grid,.flag-grid,.rec-grid{grid-template-columns:1fr}
+  .ticket::before{display:none}
+  .facts,.str-grid,.biz-grid,.gal{grid-template-columns:repeat(2,1fr)}
+  .scard.wide{grid-template-columns:1fr;grid-column:auto}
+  .tk-h1{font-size:40px}
+}
+</style>
+</head>
+<body data-screen-label="Design D 昭和レトロ運輸便">
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">
+      <img src="uploads/logo.png" class="logo" alt="丸進運輸株式会社">
+      <span class="est">EST.<br>1969</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#strengths">強み</a><a href="#flag">物流センター</a><a href="#biz">事業</a><a href="#field">現場</a><a href="#recruit">採用</a>
+    </nav>
+    <a href="#cta" class="nav-cta">Contact</a>
+  </div>
+</header>
+
+<!-- HERO TICKET -->
+<section class="hero">
+  <div class="wrap">
+    <div class="ticket reveal">
+      <div class="ticket-grid">
+        <div class="tk-main">
+          <div class="tk-top">
+            <span class="stamp">総合物流 / SINCE 1969</span>
+            <span class="tk-route">茨城 ——— 伊丹 ——— 四国</span>
+          </div>
+          <h1 class="tk-h1">「断らない」を、<br><span class="red">運び続けて</span>五十五年。</h1>
+          <p class="tk-sub">運送・倉庫・重量物・建設まで、グループ内で完結する総合物流。荷主の「困った」に、最後まで応えます。</p>
+          <div class="tk-actions">
+            <a href="#strengths" class="btn btn-red">丸進の強み</a>
+            <a href="#flag" class="btn btn-out">大阪物流センター</a>
+          </div>
+        </div>
+        <div class="tk-stub">
+          <div class="postmark">
+            <span class="pm-top">MARUSHIN</span>
+            <span class="pm-big">146<small style="font-size:13px">億</small></span>
+            <span class="pm-bot">GROUP SALES</span>
+          </div>
+          <div class="stub-rows">
+            <div class="stub-row"><span class="k">Vehicles</span><span class="v">500<small style="font-size:12px">台</small></span></div>
+            <div class="stub-row"><span class="k">Bases</span><span class="v">10<small style="font-size:12px">ヶ所</small></span></div>
+            <div class="stub-row"><span class="k">Cold-chain</span><span class="v">約7<small style="font-size:12px">割</small></span></div>
+            <div class="stub-row"><span class="k">Staff</span><span class="v">600<small style="font-size:12px">名</small></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STRENGTHS -->
+<section id="strengths" style="padding-top:20px">
+  <div class="wrap">
+    <div class="shead reveal"><span class="num">1</span><h2>「分けて頼む」を、ひとつに。</h2><span class="en">Our Strengths</span></div>
+    <div class="str-grid reveal">
+      <div class="scard wide">
+        <div><span class="sn">STRENGTH 01</span><h3>運送＋倉庫＋重量物＋建設まで、ワンストップで完結</h3></div>
+        <p>多角的な事業部をグループ内に擁し、「運んで終わり」ではない一貫対応を実現。窓口がひとつになることで、手間・コスト・連携ロスをまとめて削減します。複数業者への分割発注は、もう必要ありません。</p>
+      </div>
+      <div class="scard"><span class="stamp badge">COLD 70%</span><span class="sn">STRENGTH 02</span><h3>食品・低温物流の実力</h3><p>保有車両の約7割が冷蔵・冷凍対応。大手食品メーカーと全国拠点で唯一「本社直接契約」の実績を持ちます。</p></div>
+      <div class="scard"><span class="stamp badge">SPECIAL</span><span class="sn">STRENGTH 03</span><h3>難物の輸送専門性</h3><p>温度管理の花卉、振動対策の精密機器など、一般が敬遠する品目に対応。難しい荷物ほど力を発揮します。</p></div>
+      <div class="scard"><span class="stamp badge">10 BASES</span><span class="sn">STRENGTH 04</span><h3>全国ネットワーク・BCP</h3><p>茨城〜中国・四国の自社倉庫網で在庫を分散配置。リードタイム短縮と事業継続（BCP）に貢献します。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FLAGSHIP -->
+<section class="flag" id="flag">
+  <div class="wrap">
+    <div class="shead reveal"><span class="num">2</span><h2>会社の評価を変えた、旗艦拠点。</h2><span class="en">Flagship</span></div>
+    <div class="flag-grid">
+      <div class="flag-photo reveal"><img src="assets/center.jpg" alt="大阪物流センター"><span class="pl">Osaka Center / 2021</span></div>
+      <div class="flag-text reveal">
+        <h3>大阪物流センター</h3>
+        <p>南阪奈道路・三原東ICから約1分。大型トラック約120台が並ぶ52,800㎡の大規模拠点。給油スタンド・大型洗車機・太陽光発電を完備した、丸進の“顔”です。</p>
+        <div class="flag-spec">
+          <div class="row"><span class="k">Site Area</span><span class="v">52,800㎡</span></div>
+          <div class="row"><span class="k">Truck Parking</span><span class="v">約120台</span></div>
+          <div class="row"><span class="k">Access</span><span class="v">IC 約1分</span></div>
+          <div class="row"><span class="k">Energy</span><span class="v">太陽光発電</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BUSINESS -->
+<section id="biz">
+  <div class="wrap">
+    <div class="shead reveal"><span class="num">3</span><h2>領域を、限定しない。</h2><span class="en">Business</span></div>
+    <div class="biz-grid reveal">
+      <div class="bcard"><div class="bstamp"><div><div class="bn">01</div><div class="bt">TRANS</div></div></div><div><h3>運送事業</h3><ul><li>一般輸送</li><li>軽貨物運送</li><li>ネットワーク</li></ul></div></div>
+      <div class="bcard"><div class="bstamp"><div><div class="bn">02</div><div class="bt">LOGI</div></div></div><div><h3>物流事業</h3><ul><li>花卉物流</li><li>物流倉庫</li><li>国際事業</li></ul></div></div>
+      <div class="bcard"><div class="bstamp"><div><div class="bn">03</div><div class="bt">CONST</div></div></div><div><h3>建設・工事</h3><ul><li>建設事業</li><li>重量機工</li><li>搬出入・据付</li></ul></div></div>
+      <div class="bcard"><div class="bstamp"><div><div class="bn">04</div><div class="bt">OTHER</div></div></div><div><h3>その他</h3><ul><li>環境衛生</li><li>自動車整備</li><li>旅客・安全管理</li></ul></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="field">
+  <div class="wrap">
+    <div class="shead reveal"><span class="num">4</span><h2>現場の、確かな風景。</h2><span class="en">On Site</span></div>
+    <div class="gal reveal">
+      <figure class="photo"><img src="assets/fleet-hero.jpg" alt="車両"><figcaption>大型車両 ／ ISUZU</figcaption></figure>
+      <figure class="photo"><img src="assets/warehouse-worker.jpg" alt="倉庫"><figcaption>低温倉庫 ／ 構内作業</figcaption></figure>
+      <figure class="photo"><img src="assets/sign.jpg" alt="サイン"><figcaption>大阪物流センター</figcaption></figure>
+      <figure class="photo"><img src="assets/driver-cab.jpg" alt="ドライバー"><figcaption>ドライバー ／ 出発前</figcaption></figure>
+      <figure class="photo"><img src="assets/fleet-row.jpg" alt="車両群"><figcaption>車両基地 ／ 全国500台</figcaption></figure>
+      <figure class="photo"><img src="assets/washer.jpg" alt="洗車機"><figcaption>大型洗車機</figcaption></figure>
+      <figure class="photo"><img src="assets/brand-side.jpg" alt="冷凍車"><figcaption>冷蔵冷凍車 ／ 約7割</figcaption></figure>
+      <figure class="photo"><img src="assets/team.jpg" alt="チーム"><figcaption>丸進グループ ／ 安全大会</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- RECRUIT -->
+<section class="recruit" id="recruit">
+  <div class="wrap rec-grid">
+    <div class="rec-photo reveal"><img src="assets/driver-walk.jpg" alt="ドライバー"><span class="stamp" style="position:absolute;top:16px;left:16px;background:var(--card)">WE'RE HIRING</span></div>
+    <div class="rec-text reveal">
+      <span class="stamp">Recruit &amp; Stability</span>
+      <h3>「安定供給力」という、<br>これからの強み。</h3>
+      <p class="rl">2024年問題に、丸進は採用と育成で備えます。止まらない供給力は、荷主にとっての安心そのものです。</p>
+      <div class="rfeats">
+        <div class="rfeat"><div class="rt">外国人ドライバー採用</div><div class="rd">特定技能・技能実習等に対応</div></div>
+        <div class="rfeat"><div class="rt">免許取得支援制度</div><div class="rd">3年継続勤務で免許代を返金</div></div>
+        <div class="rfeat"><div class="rt">家賃補助</div><div class="rd">入社半年の住まいサポート</div></div>
+        <div class="rfeat"><div class="rt">働きやすい職場認証</div><div class="rd">SDGs宣言・認証を取得</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section id="news">
+  <div class="wrap">
+    <div class="shead reveal"><span class="num">5</span><h2>お知らせ</h2><span class="en">News</span></div>
+    <div class="news-list reveal">
+      <a class="nitem"><time>2026.05.18</time><span class="cat">Event</span><span class="t">ハコプロ セミナー＆交流会に参加しました</span><span class="ar">→</span></a>
+      <a class="nitem"><time>2025.12.18</time><span class="cat">Topics</span><span class="t">第12回 丸進グループ ゴルフ大会を開催しました</span><span class="ar">→</span></a>
+      <a class="nitem"><time>2025.10.01</time><span class="cat">Recruit</span><span class="t">外国人ドライバー採用に関する説明会のご案内</span><span class="ar">→</span></a>
+      <a class="nitem"><time>2025.06.01</time><span class="cat">Biz</span><span class="t">大阪物流センターの稼働状況についてご報告します</span><span class="ar">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="cta">
+  <div class="wrap">
+    <span class="stamp">Contact</span>
+    <h2>その荷物、丸進なら「断りません」。</h2>
+    <p>運送・保管・重量物・建設のご相談は、ワンストップで承ります。</p>
+    <div class="cta-actions">
+      <a href="#" class="btn btn-red">お問い合わせフォーム</a>
+      <a href="#" class="btn btn-out">TEL 072-782-5553</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <img src="assets/logo-white.png" class="foot-logo" alt="丸進運輸株式会社">
+        <div style="line-height:1.9;color:#9a8e76">〒664-0842　兵庫県伊丹市森本8丁目104番地<br>TEL 072-782-5553 ／ FAX 072-782-5554<br>創業 昭和44年（1969年）／ 資本金1億円 ／ 従業員600名</div>
+      </div>
+      <div class="foot-col"><h4>Business</h4><a href="#">運送事業</a><a href="#">物流事業</a><a href="#">建設・工事</a><a href="#">国際事業</a></div>
+      <div class="foot-col"><h4>Company</h4><a href="#">会社概要</a><a href="#">沿革</a><a href="#">採用情報</a><a href="#">お問い合わせ</a></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 MARUSHIN TRANSPORTATION CO.,LTD.</span><span>DESIGN D — SHOWA RETRO</span></div>
+  </div>
+</footer>
+
+<script>
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+</script>
+</body>
+</html>

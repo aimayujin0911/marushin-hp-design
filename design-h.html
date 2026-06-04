@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>丸進運輸株式会社｜Design H 新聞風</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Noto+Serif+JP:wght@600;700;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4f1e8; --paper2:#ece7d8; --ink:#1a1814; --ink2:#3a352c; --red:#b3211a;
+  --line:#1a1814; --line2:#b8b2a2; --muted:#6a6354;
+  --mincho:"Shippori Mincho",serif; --serif:"Noto Serif JP",serif; --os:"Oswald",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--mincho);color:var(--ink);background:var(--paper);line-height:1.85;font-size:16px;-webkit-font-smoothing:antialiased;
+  background-image:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(120,110,90,.018) 3px,rgba(120,110,90,.018) 4px)}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.paper{max-width:1180px;margin:0 auto;background:var(--paper);padding:0 30px}
+.os{font-family:var(--os)}
+.reveal{opacity:0;transform:translateY(16px);transition:.8s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* masthead */
+.masthead{border-bottom:4px double var(--ink);padding:18px 0 14px}
+.mast-top{display:flex;justify-content:space-between;align-items:center;font-family:var(--os);font-size:12px;letter-spacing:.08em;color:var(--ink2);padding-bottom:12px;border-bottom:1px solid var(--line2);text-transform:uppercase}
+.mast-main{display:flex;align-items:center;justify-content:space-between;padding:16px 0 8px;gap:24px}
+.mast-title{flex:1;text-align:center}
+.mast-title .jp{font-family:var(--serif);font-weight:900;font-size:58px;letter-spacing:.14em;line-height:1}
+.mast-title .en{font-family:var(--os);font-weight:500;font-size:12px;letter-spacing:.42em;color:var(--ink2);margin-top:8px;text-transform:uppercase}
+.mast-side{font-family:var(--os);font-size:11px;letter-spacing:.04em;color:var(--ink2);text-align:center;line-height:1.7;width:140px}
+.mast-side .big{font-family:var(--serif);font-weight:700;font-size:15px;color:var(--ink)}
+.mast-logo{width:140px;display:flex;justify-content:center}
+.mast-logo img{height:30px}
+.mast-nav{display:flex;justify-content:center;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:12px;flex-wrap:wrap}
+.mast-nav a{font-family:var(--mincho);font-weight:600;font-size:14px;padding:9px 22px;border-right:1px solid var(--line2);transition:.2s}
+.mast-nav a:first-child{border-left:1px solid var(--line2)}
+.mast-nav a:hover{background:var(--ink);color:var(--paper)}
+
+/* dateline */
+.dateline{display:flex;justify-content:space-between;font-family:var(--os);font-size:11px;letter-spacing:.06em;color:var(--muted);padding:8px 0;border-bottom:1px solid var(--line2);text-transform:uppercase}
+
+/* lead story */
+.lead-story{padding:26px 0 30px;border-bottom:3px double var(--ink)}
+.kicker{font-family:var(--os);font-weight:600;font-size:13px;letter-spacing:.18em;color:var(--red);text-transform:uppercase;text-align:center;margin-bottom:10px}
+.headline{font-family:var(--serif);font-weight:900;font-size:74px;line-height:1.18;text-align:center;letter-spacing:.02em}
+.headline .red{color:var(--red)}
+.subhead{font-family:var(--mincho);font-weight:600;font-size:20px;text-align:center;color:var(--ink2);margin-top:16px;padding-bottom:22px;border-bottom:1px solid var(--line2)}
+.lead-body{display:grid;grid-template-columns:1.4fr 1fr;gap:36px;margin-top:24px;align-items:start}
+.lead-photo figure{margin:0}
+.lead-photo img{width:100%;height:420px;object-fit:cover;filter:grayscale(1) contrast(1.08)}
+.lead-photo figcaption{font-family:var(--os);font-size:11px;color:var(--muted);padding-top:8px;border-top:1px solid var(--line2);margin-top:8px;letter-spacing:.04em}
+.lead-cols{column-count:1}
+.lead-cols p{font-size:14.5px;line-height:1.95;text-align:justify;margin-bottom:14px}
+.lead-cols p:first-child::first-letter{font-family:var(--serif);font-weight:900;font-size:62px;float:left;line-height:.82;padding:6px 10px 0 0;color:var(--red)}
+.pull{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:14px 0;margin:18px 0;font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.5;text-align:center}
+
+/* stat ribbon */
+.ribbon{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:3px double var(--ink)}
+.rcell{padding:22px 18px;text-align:center;border-right:1px solid var(--line2)}
+.rcell:last-child{border-right:none}
+.rcell .rv{font-family:var(--serif);font-weight:900;font-size:44px;line-height:1;display:flex;align-items:baseline;justify-content:center;gap:2px}
+.rcell .rv small{font-family:var(--os);font-size:14px;font-weight:600}
+.rcell .rl{font-family:var(--os);font-size:11px;letter-spacing:.08em;color:var(--muted);margin-top:8px;text-transform:uppercase}
+
+/* section header bar */
+.secbar{display:flex;align-items:center;gap:14px;margin:46px 0 22px}
+.secbar h2{font-family:var(--serif);font-weight:900;font-size:26px;letter-spacing:.06em;white-space:nowrap}
+.secbar .rule{flex:1;height:0;border-top:3px double var(--ink)}
+.secbar .en{font-family:var(--os);font-size:11px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+
+/* strengths — newspaper columns */
+.cols3{column-count:3;column-gap:30px;column-rule:1px solid var(--line2)}
+.article{break-inside:avoid;margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid var(--line2)}
+.article:last-child{border-bottom:none}
+.article .ah{font-family:var(--serif);font-weight:700;font-size:20px;line-height:1.45;margin-bottom:8px}
+.article .ah .no{color:var(--red);font-family:var(--os);font-size:14px;margin-right:8px}
+.article p{font-size:13.5px;line-height:1.85;text-align:justify;color:var(--ink2)}
+.article .tag{font-family:var(--os);font-size:11px;letter-spacing:.06em;color:var(--red);text-transform:uppercase;display:block;margin-top:8px}
+
+/* flagship spread */
+.spread{display:grid;grid-template-columns:1fr 1.2fr;gap:34px;align-items:start;border-bottom:3px double var(--ink);padding-bottom:34px}
+.spread-photo img{width:100%;height:440px;object-fit:cover;filter:grayscale(1) contrast(1.08)}
+.spread-photo figcaption{font-family:var(--os);font-size:11px;color:var(--muted);padding-top:8px;border-top:1px solid var(--line2);margin-top:8px;letter-spacing:.04em}
+.spread-text .kicker{text-align:left}
+.spread-text h3{font-family:var(--serif);font-weight:900;font-size:40px;line-height:1.3;margin-bottom:16px}
+.spread-text .cols2{column-count:2;column-gap:26px;column-rule:1px solid var(--line2)}
+.spread-text .cols2 p{font-size:13.5px;line-height:1.9;text-align:justify;margin-bottom:12px}
+.spread-spec{margin-top:18px;border-top:2px solid var(--ink)}
+.spread-spec .row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line2);font-family:var(--os);font-size:13px}
+.spread-spec .row .k{color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.spread-spec .row .v{font-family:var(--serif);font-weight:700;font-size:17px}
+
+/* business briefs */
+.briefs{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-bottom:3px double var(--ink)}
+.brief{padding:22px 20px;border-right:1px solid var(--line2)}
+.brief:last-child{border-right:none}
+.brief .bn{font-family:var(--os);font-weight:600;font-size:12px;color:var(--red);letter-spacing:.08em}
+.brief h3{font-family:var(--serif);font-weight:700;font-size:19px;margin:6px 0 10px}
+.brief ul{list-style:none;font-size:12.5px;color:var(--ink2)}
+.brief li{padding:3px 0;border-bottom:1px dotted var(--line2)}
+.brief li:last-child{border:none}
+
+/* photo page */
+.photopage{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:8px 0}
+.pp{position:relative;overflow:hidden}
+.pp img{width:100%;height:170px;object-fit:cover;filter:grayscale(1) contrast(1.08);transition:.4s}
+.pp:hover img{filter:grayscale(0) contrast(1.02)}
+.pp.tall{grid-row:span 2}.pp.tall img{height:354px}
+.pp.wide{grid-column:span 2}
+.pp figcaption{font-family:var(--os);font-size:10px;color:var(--muted);padding-top:5px;letter-spacing:.04em}
+
+/* recruit notice */
+.notice{border:3px double var(--ink);padding:30px 34px;margin:36px 0;display:grid;grid-template-columns:1fr 1.3fr;gap:34px;align-items:center}
+.notice-photo img{width:100%;height:300px;object-fit:cover;filter:grayscale(1) contrast(1.08)}
+.notice h3{font-family:var(--serif);font-weight:900;font-size:30px;line-height:1.4;margin-bottom:12px}
+.notice .nlead{font-size:13.5px;color:var(--ink2);margin-bottom:16px;line-height:1.85}
+.notice ul{list-style:none;columns:2;column-gap:24px;font-size:12.5px}
+.notice li{padding:5px 0 5px 16px;position:relative;break-inside:avoid}
+.notice li::before{content:"■";position:absolute;left:0;color:var(--red);font-size:8px;top:8px}
+
+/* news list */
+.newsbox{border-top:2px solid var(--ink)}
+.nrow{display:grid;grid-template-columns:110px 90px 1fr;gap:18px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line2)}
+.nrow time{font-family:var(--os);font-size:13px;color:var(--muted)}
+.nrow .cat{font-family:var(--os);font-size:10px;letter-spacing:.08em;color:#fff;background:var(--red);padding:3px 0;text-align:center;text-transform:uppercase}
+.nrow .t{font-family:var(--mincho);font-weight:600;font-size:14.5px}
+
+/* cta = classified ad */
+.classified{border:3px double var(--ink);text-align:center;padding:44px 30px;margin:40px 0}
+.classified .kicker{margin-bottom:8px}
+.classified h2{font-family:var(--serif);font-weight:900;font-size:40px;line-height:1.4;margin-bottom:12px}
+.classified p{font-size:14px;color:var(--ink2);margin-bottom:26px}
+.classified .acts{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.classified a{font-family:var(--os);font-weight:600;font-size:14px;letter-spacing:.04em;padding:13px 28px;border:2px solid var(--ink);text-transform:uppercase;transition:.2s}
+.classified a.fill{background:var(--ink);color:var(--paper)}
+.classified a.fill:hover{background:var(--red);border-color:var(--red)}
+.classified a:hover{background:var(--ink);color:var(--paper)}
+
+/* footer / colophon */
+.colophon{border-top:4px double var(--ink);padding:30px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:30px;font-family:var(--os);font-size:12px;color:var(--muted);letter-spacing:.04em}
+.colophon .clogo{height:26px;margin-bottom:10px}
+.colophon .cc{line-height:1.7}
+
+@media(max-width:980px){
+  .lead-body,.spread,.notice{grid-template-columns:1fr}
+  .cols3{column-count:1}.spread-text .cols2{column-count:1}
+  .ribbon,.briefs,.photopage{grid-template-columns:repeat(2,1fr)}
+  .headline{font-size:46px}.mast-title .jp{font-size:38px}
+  .mast-logo,.mast-side{display:none}
+}
+</style>
+</head>
+<body data-screen-label="Design H 新聞風">
+
+<div class="paper">
+
+  <!-- MASTHEAD -->
+  <div class="masthead">
+    <div class="mast-top">
+      <span>第18,250号</span>
+      <span>総合物流 日刊 ／ LOGISTICS DAILY</span>
+      <span>定価 ご相談ください</span>
+    </div>
+    <div class="mast-main">
+      <div class="mast-logo"><img src="uploads/logo.png" alt="丸進運輸株式会社"></div>
+      <div class="mast-title">
+        <div class="jp">丸進運輸新聞</div>
+        <div class="en">MARUSHIN TRANSPORTATION ・ SINCE 1969</div>
+      </div>
+      <div class="mast-side"><span class="big">創業55年</span><br>兵庫県伊丹市<br>TEL 072-782-5553</div>
+    </div>
+    <nav class="mast-nav">
+      <a href="#lead">一面</a><a href="#strengths">強み</a><a href="#flag">物流センター</a><a href="#biz">事業</a><a href="#field">写真</a><a href="#recruit">採用</a><a href="#news">告知</a>
+    </nav>
+  </div>
+
+  <div class="dateline">
+    <span>2026年（令和8年）6月4日 木曜日</span>
+    <span>天候：全国 配送日和 ／ 茨城〜四国 平常運行</span>
+    <span>発行：丸進運輸株式会社</span>
+  </div>
+
+  <!-- LEAD STORY -->
+  <div class="lead-story" id="lead">
+    <div class="kicker">巻頭特報 ／ TOP STORY</div>
+    <h1 class="headline">「断らない」を貫き、<br><span class="red">五十五年</span>。</h1>
+    <div class="subhead">運送・倉庫・重量物・建設までグループ内で完結 ── 荷主の「困った」に最後まで応える総合物流</div>
+    <div class="lead-body">
+      <div class="lead-photo reveal">
+        <figure>
+          <img src="assets/center.jpg" alt="大阪物流センター">
+          <figcaption>【写真】敷地52,800㎡を誇る大阪物流センター。大型トラック約120台が並ぶ旗艦拠点（2021年竣工）</figcaption>
+        </figure>
+      </div>
+      <div class="lead-cols reveal">
+        <p>兵庫県伊丹市に本社を置く丸進運輸は、一九六九年の創業以来、運送会社の枠を超えた総合物流企業として成長を続けてきた。一般輸送から軽貨物、花卉物流、物流倉庫、国際、建設・重量機工、自動車整備に至るまで、多角的な事業部をグループ内に擁する。</p>
+        <div class="pull">「運んで終わり、ではない。<br>窓口ひとつで、すべてに応える。」</div>
+        <p>保有車両は五百台、全国の事業拠点は十か所。グループ売上は百四十六億円に達し、次なる目標として一千億円を掲げる。保有車両の約七割が冷蔵・冷凍に対応し、大手食品メーカーとは全国拠点で唯一の本社直接契約を結ぶなど、低温物流における実力は高い評価を得ている。</p>
+        <p>「現金で買えるまで買わない」という堅実な財務哲学が、強固な経営基盤と迅速な意思決定を両立させている点も特筆される。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAT RIBBON -->
+  <div class="ribbon">
+    <div class="rcell"><div class="rv">146<small>億円</small></div><div class="rl">グループ売上</div></div>
+    <div class="rcell"><div class="rv">500<small>台</small></div><div class="rl">保有車両</div></div>
+    <div class="rcell"><div class="rv">10<small>拠点</small></div><div class="rl">全国の事業拠点</div></div>
+    <div class="rcell"><div class="rv">約7<small>割</small></div><div class="rl">冷蔵・冷凍対応</div></div>
+  </div>
+
+  <!-- STRENGTHS -->
+  <section id="strengths">
+    <div class="secbar"><h2>丸進の強み</h2><span class="rule"></span><span class="en">Our Strengths</span></div>
+    <div class="cols3 reveal">
+      <div class="article"><div class="ah"><span class="no">01</span>ワンストップ対応力</div><p>運送＋倉庫＋重量物＋建設＋整備をグループ内で完結。複数業者への分割発注が不要となり、手間・コスト・連携ロスをまとめて削減できる。窓口がひとつになることで、コミュニケーションロスも生まれない。</p><span class="tag">One Window</span></div>
+      <div class="article"><div class="ah"><span class="no">02</span>食品・低温物流の実力</div><p>保有車両の約七割が冷蔵・冷凍対応。大手食品メーカーと全国拠点で唯一の本社直接契約を結んだ実績を持つ。鮮度と品質を守る温度管理が標準装備されている。</p><span class="tag">Cold-chain 70%</span></div>
+      <div class="article"><div class="ah"><span class="no">03</span>難物の輸送専門性</div><p>温度管理を要する花卉、振動対策が必要な精密機器など、一般が敬遠する品目に対応。長年培った現場ノウハウで、難しい荷物ほど力を発揮する。</p><span class="tag">Special Cargo</span></div>
+      <div class="article"><div class="ah"><span class="no">04</span>全国ネットワーク・BCP</div><p>東は茨城から西は中国・四国まで、自社倉庫を約十か所に展開。在庫の分散配置でリードタイムを短縮し、有事の事業継続にも貢献する。</p><span class="tag">10 Bases</span></div>
+      <div class="article"><div class="ah"><span class="no">05</span>「断らない」機動力</div><p>堅実な現金経営が、強固な経営基盤と意思決定スピードを両立。未経験の案件も「やります」と受ける、即応の企業文化が根づく。</p><span class="tag">Speed</span></div>
+      <div class="article"><div class="ah"><span class="no">06</span>成長への投資</div><p>大阪物流センターをはじめとする拠点投資と、四国・関東への展開、M&amp;Aを通じて、グループ売上一千億円を目指す。</p><span class="tag">Vision ¥100B</span></div>
+    </div>
+  </section>
+
+  <!-- FLAGSHIP SPREAD -->
+  <section id="flag">
+    <div class="secbar"><h2>旗艦拠点</h2><span class="rule"></span><span class="en">Flagship</span></div>
+    <div class="spread reveal">
+      <div class="spread-photo"><figure><img src="assets/sign.jpg" alt="大阪物流センター サイン"><figcaption>【写真】大阪物流センターのサイン。南阪奈道路・三原東ICから約1分の好立地</figcaption></figure></div>
+      <div class="spread-text">
+        <div class="kicker">解説 ／ FEATURE</div>
+        <h3>会社の評価を変えた、<br>大規模拠点。</h3>
+        <div class="cols2">
+          <p>二〇二一年に竣工した大阪物流センターは、敷地五万二千八百平方メートル。大型トラック約百二十台が並ぶ大規模拠点で、給油スタンド・大型洗車機・太陽光発電を完備する。</p>
+          <p>社長は「竣工後、銀行・取引先の評価が明らかに変わった」と語る。まさに丸進の“顔”というべき存在であり、企業の信用力を象徴している。</p>
+        </div>
+        <div class="spread-spec">
+          <div class="row"><span class="k">敷地面積</span><span class="v">52,800㎡</span></div>
+          <div class="row"><span class="k">大型車駐車</span><span class="v">約120台</span></div>
+          <div class="row"><span class="k">アクセス</span><span class="v">三原東IC 約1分</span></div>
+          <div class="row"><span class="k">主要設備</span><span class="v">給油・洗車・太陽光</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUSINESS BRIEFS -->
+  <section id="biz">
+    <div class="secbar"><h2>事業案内</h2><span class="rule"></span><span class="en">Business</span></div>
+    <div class="briefs reveal">
+      <div class="brief"><div class="bn">01 ／ TRANSPORT</div><h3>運送事業</h3><ul><li>一般輸送事業部</li><li>軽貨物運送事業部</li><li>ネットワーク事業部</li></ul></div>
+      <div class="brief"><div class="bn">02 ／ LOGISTICS</div><h3>物流事業</h3><ul><li>花卉物流事業部</li><li>物流倉庫事業部</li><li>国際事業部</li></ul></div>
+      <div class="brief"><div class="bn">03 ／ CONSTRUCTION</div><h3>建設・工事</h3><ul><li>建設事業部</li><li>重量機工事業部</li><li>搬出入・据付</li></ul></div>
+      <div class="brief"><div class="bn">04 ／ OTHERS</div><h3>その他</h3><ul><li>環境衛生事業部</li><li>自動車整備事業部</li><li>旅客 ／ 安全管理室</li></ul></div>
+    </div>
+  </section>
+
+  <!-- PHOTO PAGE -->
+  <section id="field">
+    <div class="secbar"><h2>写真特集 ・ 現場</h2><span class="rule"></span><span class="en">Photo News</span></div>
+    <div class="photopage reveal">
+      <figure class="pp tall"><img src="assets/fleet-hero.jpg" alt="車両"><figcaption>大型車両 ／ 全国500台</figcaption></figure>
+      <figure class="pp wide"><img src="assets/fleet-row.jpg" alt="車両群"><figcaption>車両基地に並ぶ車両</figcaption></figure>
+      <figure class="pp"><img src="assets/driver-cab.jpg" alt="ドライバー"><figcaption>出発前のドライバー</figcaption></figure>
+      <figure class="pp"><img src="assets/warehouse-worker.jpg" alt="倉庫"><figcaption>低温倉庫の構内作業</figcaption></figure>
+      <figure class="pp"><img src="assets/washer.jpg" alt="洗車機"><figcaption>大型洗車機</figcaption></figure>
+      <figure class="pp wide"><img src="assets/team.jpg" alt="チーム"><figcaption>丸進グループ 安全大会</figcaption></figure>
+      <figure class="pp"><img src="assets/brand-side.jpg" alt="冷凍車"><figcaption>冷蔵・冷凍車</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- RECRUIT NOTICE -->
+  <section id="recruit">
+    <div class="notice reveal">
+      <div class="notice-photo"><img src="assets/driver-walk.jpg" alt="ドライバー"></div>
+      <div>
+        <div class="kicker" style="text-align:left">人材募集 ／ RECRUIT</div>
+        <h3>「安定供給力」を、共につくる仲間を募集</h3>
+        <p class="nlead">2024年問題に、丸進は採用と育成で備えます。止まらない供給力は、荷主にとっての安心。人を大切にする制度を整えています。</p>
+        <ul>
+          <li>外国人ドライバー採用（特定技能等）</li>
+          <li>免許取得支援（3年勤務で返金）</li>
+          <li>家賃補助（入社半年）</li>
+          <li>働きやすい職場認証・SDGs宣言</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section id="news">
+    <div class="secbar"><h2>お知らせ</h2><span class="rule"></span><span class="en">Notice</span></div>
+    <div class="newsbox reveal">
+      <div class="nrow"><time>2026.05.18</time><span class="cat">行事</span><span class="t">ハコプロ セミナー＆交流会に参加しました</span></div>
+      <div class="nrow"><time>2025.12.18</time><span class="cat">話題</span><span class="t">第12回 丸進グループ ゴルフ大会を開催しました</span></div>
+      <div class="nrow"><time>2025.10.01</time><span class="cat">採用</span><span class="t">外国人ドライバー採用に関する説明会のご案内</span></div>
+      <div class="nrow"><time>2025.06.01</time><span class="cat">事業</span><span class="t">大阪物流センターの稼働状況についてご報告します</span></div>
+    </div>
+  </section>
+
+  <!-- CLASSIFIED CTA -->
+  <div class="classified">
+    <div class="kicker">お問い合わせ ／ CONTACT</div>
+    <h2>その荷物、丸進なら「断りません」。</h2>
+    <p>運送・保管・重量物・建設のご相談は、ワンストップで承ります。</p>
+    <div class="acts">
+      <a href="#" class="fill">お問い合わせフォーム</a>
+      <a href="#">TEL 072-782-5553</a>
+    </div>
+  </div>
+
+  <!-- COLOPHON -->
+  <div class="colophon">
+    <div>
+      <img src="uploads/logo.png" class="clogo" alt="丸進運輸株式会社">
+      <div class="cc">〒664-0842　兵庫県伊丹市森本8丁目104番地<br>TEL 072-782-5553 ／ FAX 072-782-5554<br>創業1969年 ／ 資本金1億円 ／ 従業員600名</div>
+    </div>
+    <div class="cc" style="text-align:right">© 2026 MARUSHIN TRANSPORTATION CO.,LTD.<br>DESIGN H — NEWSPAPER EDITION<br>本紙は丸進運輸のデザイン提案であり、実在の新聞ではありません</div>
+  </div>
+
+</div>
+
+<script>
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+</script>
+</body>
+</html>
