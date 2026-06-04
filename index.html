@@ -37,7 +37,7 @@ a{color:inherit;text-decoration:none}
 .dot{width:11px;height:11px;border-radius:50%}
 .dot.r{background:#ec6a5e}.dot.y{background:#f4be4f}.dot.g{background:#61c554}
 .url{margin-left:10px;flex:1;background:#fff;border:1px solid var(--line);border-radius:6px;font-size:11px;color:#8a93a0;padding:5px 12px;font-family:var(--sans)}
-.frame-clip{position:relative;height:520px;overflow:hidden;background:#fff}
+.frame-clip{position:relative;width:100%;aspect-ratio:1366/768;overflow:hidden;background:#fff}
 .frame-clip iframe{border:0;position:absolute;top:0;left:0;transform-origin:top left}
 .frame-fade{position:absolute;left:0;right:0;bottom:0;height:80px;background:linear-gradient(transparent,rgba(255,255,255,.0));pointer-events:none}
 .col-foot{padding:18px 26px 22px;display:flex;flex-direction:column;gap:14px;margin-top:auto}
@@ -136,16 +136,15 @@ a{color:inherit;text-decoration:none}
 <div class="note">※ プレビューは各案の上部（ヒーロー〜冒頭セクション）を表示しています。配色・写真・コピーはこの後すべて差し替え・調整可能です。気になった案・要素（このトーン、このヒーロー、この見せ方 等）を教えていただければ、絞り込み・ミックスして仕上げます。</div>
 
 <script>
-// scale each preview iframe to fit its column, render at desktop width
-var NATIVE = 1366;
+// scale each preview iframe to fit its column, rendering one real desktop screen (1366x768)
+var NATIVE_W = 1366, NATIVE_H = 768;
 function fit(){
   document.querySelectorAll('.frame-clip').forEach(function(clip){
     var ifr = clip.querySelector('iframe');
     var w = clip.clientWidth;
-    var scale = w / NATIVE;
-    var h = clip.clientHeight;
-    ifr.style.width = NATIVE + 'px';
-    ifr.style.height = Math.ceil(h / scale) + 'px';
+    var scale = w / NATIVE_W;
+    ifr.style.width = NATIVE_W + 'px';
+    ifr.style.height = NATIVE_H + 'px';
     ifr.style.transform = 'scale(' + scale + ')';
     if(!ifr.src && ifr.dataset.src) ifr.src = ifr.dataset.src;
   });
