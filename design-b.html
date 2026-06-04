@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>丸進運輸株式会社｜Design B スイス・ブルータリスト</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Space+Mono:wght@400;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4f3ef; --ink:#0a0a0a; --red:#e0221b; --line:#0a0a0a; --line2:#cdcbc4;
+  --muted:#6a6a64;
+  --zen:"Zen Kaku Gothic New",sans-serif; --mono:"Space Mono",monospace; --sans:"Noto Sans JP",system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.7;font-size:16px;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1320px;margin:0 auto;padding:0 32px}
+.mono{font-family:var(--mono)}
+.mlabel{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--red);text-transform:uppercase}
+.reveal{opacity:0;transform:translateY(22px);transition:.9s cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* top marquee */
+.ticker{background:var(--red);color:#fff;border-bottom:2px solid var(--ink);overflow:hidden;white-space:nowrap;position:relative}
+.ticker-track{display:inline-flex;animation:scroll 26s linear infinite;will-change:transform}
+.ticker-track span{font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.04em;padding:9px 0;display:inline-flex;align-items:center}
+.ticker-track span i{font-style:normal;margin:0 22px;opacity:.6}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ticker-track{animation:none}}
+
+/* header */
+header{position:sticky;top:0;z-index:60;background:var(--paper);border-bottom:2px solid var(--ink)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{height:24px}
+.nav-links{display:flex;align-items:center;gap:0;font-family:var(--mono);font-weight:700;font-size:12px;text-transform:uppercase}
+.nav-links a{padding:6px 16px;border-left:1px solid var(--line2);transition:.2s}
+.nav-links a:hover{background:var(--ink);color:var(--paper)}
+.nav-cta{font-family:var(--mono);font-weight:700;font-size:12px;background:var(--ink);color:var(--paper);padding:11px 20px;transition:.2s;text-transform:uppercase}
+.nav-cta:hover{background:var(--red)}
+
+/* hero */
+.hero{border-bottom:2px solid var(--ink)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr}
+.hero-l{padding:54px 40px 44px 0;border-right:2px solid var(--ink);display:flex;flex-direction:column;justify-content:space-between}
+.hero-l .wrap{padding:0}
+.hero-meta{display:flex;gap:26px;font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:30px;flex-wrap:wrap}
+.hero-meta b{color:var(--ink)}
+.hero h1{font-family:var(--zen);font-weight:900;font-size:96px;line-height:.96;letter-spacing:-.01em}
+.hero h1 .red{color:var(--red)}
+.hero h1 .out{-webkit-text-stroke:2.5px var(--ink);color:transparent}
+.hero-sub{margin-top:28px;font-size:15px;color:#33332e;max-width:30em;line-height:2}
+.hero-cta{display:flex;gap:0;margin-top:34px;border:2px solid var(--ink);width:fit-content}
+.hero-cta a{font-family:var(--mono);font-weight:700;font-size:13px;padding:15px 26px;text-transform:uppercase;transition:.2s}
+.hero-cta a:first-child{background:var(--red);color:#fff}
+.hero-cta a:first-child:hover{background:var(--ink)}
+.hero-cta a:last-child{border-left:2px solid var(--ink)}
+.hero-cta a:last-child:hover{background:var(--ink);color:var(--paper)}
+.hero-r{position:relative;overflow:hidden;min-height:440px}
+.hero-r img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.15) contrast(1.05)}
+.hero-r .tagbox{position:absolute;left:0;bottom:0;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:11px;padding:10px 16px;text-transform:uppercase}
+.hero-r .idxbox{position:absolute;right:0;top:0;background:var(--red);color:#fff;font-family:var(--mono);font-weight:700;font-size:13px;padding:10px 14px}
+
+/* facts swiss grid */
+.facts{border-bottom:2px solid var(--ink);display:grid;grid-template-columns:repeat(4,1fr)}
+.fcell{padding:38px 30px;border-right:1px solid var(--line2)}
+.fcell:last-child{border-right:none}
+.fcell .mlabel{display:block;margin-bottom:18px}
+.fcell .fv{font-family:var(--zen);font-weight:900;font-size:62px;line-height:.9;display:flex;align-items:baseline;gap:2px}
+.fcell .fv small{font-size:18px;font-family:var(--mono);font-weight:700}
+.fcell .fl{font-size:13px;color:var(--muted);margin-top:14px}
+
+/* section */
+section{border-bottom:2px solid var(--ink)}
+.shead{display:flex;align-items:baseline;justify-content:space-between;padding:30px 32px;border-bottom:1px solid var(--line2);flex-wrap:wrap;gap:12px}
+.shead .sl{font-family:var(--mono);font-size:13px;color:var(--red)}
+.shead h2{font-family:var(--zen);font-weight:900;font-size:46px;line-height:1.1;letter-spacing:-.005em}
+.shead h2 .red{color:var(--red)}
+.pad{padding:0 32px}
+
+/* one-stop grid (bento brutalist) */
+.onestop{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:2px solid var(--ink)}
+.ostep{padding:40px 24px;border-right:1px solid var(--line2);position:relative;min-height:200px;transition:.2s}
+.ostep:last-child{border-right:none;background:var(--ink);color:var(--paper)}
+.ostep:hover{background:var(--red);color:#fff}
+.ostep:last-child:hover{background:var(--red)}
+.ostep .on{font-family:var(--mono);font-weight:700;font-size:13px}
+.ostep .ot{font-family:var(--zen);font-weight:900;font-size:30px;margin-top:60px;line-height:1.1}
+.ostep .od{font-size:12px;color:var(--muted);margin-top:8px}
+.ostep:hover .od,.ostep:last-child .od{color:rgba(255,255,255,.85)}
+.ostep .ar{position:absolute;top:34px;right:18px;font-family:var(--mono);font-weight:700;font-size:20px}
+
+/* vision huge */
+.vision{background:var(--ink);color:var(--paper);padding:84px 32px;text-align:center;border-bottom:2px solid var(--ink)}
+.vision .mlabel{color:var(--red)}
+.vision .vline{display:flex;align-items:center;justify-content:center;gap:30px;flex-wrap:wrap;margin-top:20px}
+.vision .vn{font-family:var(--zen);font-weight:900;line-height:.9}
+.vision .vnow{font-size:80px;color:#5a5a55}
+.vision .vnow small,.vision .vgoal small{font-size:24px;font-family:var(--mono)}
+.vision .varr{font-family:var(--mono);font-size:44px;color:var(--red)}
+.vision .vgoal{font-size:130px}
+.vision .vgoal .u{color:var(--red)}
+.vision .vcap{font-family:var(--mono);font-size:13px;color:#a7a79f;margin-top:14px}
+
+/* strengths swiss rows */
+.srow{display:grid;grid-template-columns:90px 1fr 1.2fr 150px;align-items:center;padding:30px 32px;border-bottom:1px solid var(--line2);transition:.2s}
+.srow:last-child{border-bottom:none}
+.srow:hover{background:#fff}
+.srow .sn{font-family:var(--mono);font-weight:700;font-size:24px;color:var(--red)}
+.srow h3{font-family:var(--zen);font-weight:900;font-size:26px}
+.srow p{font-size:13.5px;color:var(--muted);padding-right:20px}
+.srow .chip{font-family:var(--mono);font-size:11px;border:1.5px solid var(--ink);padding:7px 0;text-align:center;text-transform:uppercase}
+
+/* flagship */
+.flag-grid{display:grid;grid-template-columns:1.1fr .9fr}
+.flag-photo{position:relative;overflow:hidden;border-right:2px solid var(--ink);min-height:500px}
+.flag-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.1) contrast(1.05)}
+.flag-photo .pn{position:absolute;left:0;top:0;background:var(--red);color:#fff;font-family:var(--mono);font-weight:700;font-size:12px;padding:10px 16px}
+.flag-text{padding:50px 40px}
+.flag-text h3{font-family:var(--zen);font-weight:900;font-size:36px;line-height:1.25;margin-bottom:18px}
+.flag-text p{font-size:14px;color:#33332e;line-height:2;margin-bottom:28px}
+.flag-spec{border-top:2px solid var(--ink)}
+.flag-spec .row{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line2)}
+.flag-spec .k{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.flag-spec .v{font-family:var(--zen);font-weight:900;font-size:26px}
+.flag-spec .v small{font-size:13px;font-family:var(--mono)}
+
+/* business */
+.biz{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:2px solid var(--ink)}
+.bcell{padding:38px 26px;border-right:1px solid var(--line2);transition:.2s}
+.bcell:last-child{border-right:none}
+.bcell:hover{background:#fff}
+.bcell .bn{font-family:var(--mono);font-weight:700;font-size:13px;color:var(--red)}
+.bcell h3{font-family:var(--zen);font-weight:900;font-size:24px;margin:8px 0 16px}
+.bcell ul{list-style:none;font-size:13.5px;color:var(--muted)}
+.bcell li{padding:8px 0;border-top:1px solid var(--line2);font-family:var(--sans)}
+
+/* recruit */
+.rec-grid{display:grid;grid-template-columns:1fr 1fr}
+.rec-photo{position:relative;overflow:hidden;border-right:2px solid var(--ink);min-height:460px}
+.rec-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.15) contrast(1.05)}
+.rec-photo .cap{position:absolute;left:0;bottom:0;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:11px;padding:9px 14px}
+.rec-text{padding:50px 40px}
+.rec-text h3{font-family:var(--zen);font-weight:900;font-size:32px;line-height:1.3;margin:12px 0 16px}
+.rec-text .rl{font-size:14px;color:#33332e;margin-bottom:26px}
+.rfeats{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line2);border-left:1px solid var(--line2)}
+.rfeat{padding:18px 20px;border-right:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.rfeat .rt{font-weight:700;font-size:14px}
+.rfeat .rd{font-size:11.5px;color:var(--muted);margin-top:3px}
+
+/* news */
+.nlist{}
+.nitem{display:grid;grid-template-columns:140px 120px 1fr 50px;align-items:center;padding:22px 32px;border-bottom:1px solid var(--line2);transition:.2s}
+.nitem:hover{background:var(--ink);color:var(--paper)}
+.nitem time{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.nitem:hover time{color:#a7a79f}
+.nitem .cat{font-family:var(--mono);font-size:11px;color:var(--red);text-transform:uppercase}
+.nitem .t{font-size:15px;font-weight:500}
+.nitem .ar{font-family:var(--mono);text-align:right}
+
+/* photo grid */
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:2px solid var(--ink)}
+.pcell{position:relative;border-right:1px solid var(--line2);aspect-ratio:4/3;overflow:hidden}
+.pcell:nth-child(4n){border-right:none}
+.pcell:nth-child(n+5){border-top:1px solid var(--line2)}
+.pcell img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.04);transition:.4s}
+.pcell:hover img{filter:none;transform:scale(1.03)}
+.pcell .pl{position:absolute;left:0;bottom:0;background:var(--ink);color:#fff;font-family:var(--mono);font-size:11px;padding:6px 10px}
+.pcell .pi{position:absolute;top:0;left:0;background:var(--red);color:#fff;font-family:var(--mono);font-weight:700;font-size:11px;padding:5px 9px}
+
+/* cta */
+.cta{background:var(--red);color:#fff;text-align:center;padding:84px 32px;border-bottom:2px solid var(--ink)}
+.cta .mlabel{color:#fff;opacity:.8}
+.cta h2{font-family:var(--zen);font-weight:900;font-size:56px;line-height:1.1;margin:14px 0 18px}
+.cta p{color:#ffd9d6;margin-bottom:34px}
+.cta-actions{display:inline-flex;border:2px solid #fff}
+.cta-actions a{font-family:var(--mono);font-weight:700;font-size:14px;padding:16px 30px;text-transform:uppercase;transition:.2s}
+.cta-actions a:first-child{background:#fff;color:var(--red)}
+.cta-actions a:first-child:hover{background:var(--ink);color:#fff}
+.cta-actions a:last-child{border-left:2px solid #fff}
+.cta-actions a:last-child:hover{background:#fff;color:var(--red)}
+
+/* footer */
+footer{background:var(--ink);color:#a7a79f;padding:60px 32px 30px;font-size:13px;font-family:var(--sans)}
+.foot-top{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:44px;padding-bottom:40px;border-bottom:1px solid #2a2a26;max-width:1320px;margin:0 auto}
+.foot-logo{height:24px;margin-bottom:18px}
+.foot-col h4{color:#fff;font-family:var(--mono);font-size:12px;text-transform:uppercase;margin-bottom:14px}
+.foot-col a{display:block;padding:5px 0;transition:.2s}
+.foot-col a:hover{color:#fff}
+.foot-bottom{max-width:1320px;margin:0 auto;padding-top:24px;display:flex;justify-content:space-between;color:#5a5a55;font-family:var(--mono);font-size:11px}
+
+@media(max-width:980px){
+  .hero-grid,.flag-grid,.rec-grid{grid-template-columns:1fr}
+  .hero-l{border-right:none;border-bottom:2px solid var(--ink);padding-right:0}
+  .facts,.biz{grid-template-columns:repeat(2,1fr)}
+  .onestop{grid-template-columns:repeat(2,1fr)}
+  .hero h1{font-size:64px}.vision .vgoal{font-size:80px}
+  .srow{grid-template-columns:50px 1fr}.srow p,.srow .chip{grid-column:2}
+  .flag-photo,.rec-photo{border-right:none;border-bottom:2px solid var(--ink)}
+}
+</style>
+</head>
+<body data-screen-label="Design B スイスブルータリスト">
+
+<div class="ticker">
+  <div class="ticker-track">
+    <span>GROUP SALES ¥14.6B<i>●</i>VEHICLES 500<i>●</i>BASES 10<i>●</i>COLD-CHAIN 70%<i>●</i>OSAKA CENTER 52,800㎡<i>●</i>EST. 1969<i>●</i>STAFF 600<i>●</i>VISION ¥100B<i>●</i></span>
+    <span>GROUP SALES ¥14.6B<i>●</i>VEHICLES 500<i>●</i>BASES 10<i>●</i>COLD-CHAIN 70%<i>●</i>OSAKA CENTER 52,800㎡<i>●</i>EST. 1969<i>●</i>STAFF 600<i>●</i>VISION ¥100B<i>●</i></span>
+  </div>
+</div>
+
+<header>
+  <div class="wrap nav">
+    <img src="uploads/logo.png" class="logo" alt="丸進運輸株式会社">
+    <nav class="nav-links">
+      <a href="#onestop">One-stop</a><a href="#strengths">Strength</a><a href="#flag">Facility</a><a href="#biz">Business</a><a href="#recruit">Recruit</a>
+    </nav>
+    <a href="#cta" class="nav-cta">Contact →</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap" style="padding:0">
+    <div class="hero-grid">
+      <div class="hero-l" style="padding-left:32px">
+        <div>
+          <div class="hero-meta"><span><b>EST.</b> 1969</span><span><b>HQ.</b> 伊丹 / 兵庫</span><span><b>NET.</b> 茨城→四国</span></div>
+          <h1>運ぶを、<br><span class="red">超える。</span></h1>
+          <p class="hero-sub">運送・保管・重量物・建設・整備をグループ内で完結。複数業者に分ける時代は、もう終わり。荷主のすべての物流課題に、丸進ひとつで応える。</p>
+        </div>
+        <div class="hero-cta">
+          <a href="#onestop">仕組みを見る →</a>
+          <a href="#flag">物流センター →</a>
+        </div>
+      </div>
+      <div class="hero-r">
+        <img src="assets/center.jpg" alt="大阪物流センター">
+        <span class="idxbox">52,800㎡</span>
+        <span class="tagbox">Osaka Logistics Center / 2021</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FACTS -->
+<div class="wrap" style="padding:0">
+  <div class="facts">
+    <div class="fcell"><span class="mlabel">Group Sales</span><div class="fv"><span data-count="146">0</span><small>億円</small></div><div class="fl">グループ売上（直近）</div></div>
+    <div class="fcell"><span class="mlabel">Vehicles</span><div class="fv"><span data-count="500">0</span><small>台</small></div><div class="fl">保有車両</div></div>
+    <div class="fcell"><span class="mlabel">Bases</span><div class="fv"><span data-count="10">0</span><small>ヶ所</small></div><div class="fl">全国の事業拠点</div></div>
+    <div class="fcell"><span class="mlabel">Cold-chain</span><div class="fv"><span data-count="70">0</span><small>%</small></div><div class="fl">冷蔵・冷凍対応車</div></div>
+  </div>
+</div>
+
+<!-- ONE-STOP -->
+<section id="onestop">
+  <div class="wrap" style="padding:0">
+    <div class="shead"><span class="sl">[01] WHY ONE-STOP</span><h2>運ぶ→預かる→据える、<br><span class="red">ぜんぶ丸進。</span></h2></div>
+  </div>
+  <div class="wrap" style="padding:0">
+    <div class="onestop">
+      <div class="ostep"><div class="on">01</div><span class="ar">→</span><div class="ot">運送</div><div class="od">一般・軽貨物・ネットワーク</div></div>
+      <div class="ostep"><div class="on">02</div><span class="ar">→</span><div class="ot">保管</div><div class="od">全国の自社倉庫・低温対応</div></div>
+      <div class="ostep"><div class="on">03</div><span class="ar">→</span><div class="ot">重量物</div><div class="od">搬出入・クレーン作業</div></div>
+      <div class="ostep"><div class="on">04</div><span class="ar">→</span><div class="ot">建設・据付</div><div class="od">重量機工・設置工事</div></div>
+      <div class="ostep"><div class="on">ALL-IN-ONE</div><div class="ot">完結</div><div class="od">窓口ひとつ・ロスゼロ</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- VISION -->
+<section class="vision">
+  <span class="mlabel">[ Growth Vision ]</span>
+  <div class="vline">
+    <span class="vn vnow">146<small>億</small></span>
+    <span class="varr">———▶</span>
+    <span class="vn vgoal">1,000<small class="u">億</small></span>
+  </div>
+  <div class="vcap">GROUP SALES ¥14.6B → ¥100B ／ 四国・関東への拡大とM&amp;Aで成長を続ける。</div>
+</section>
+
+<!-- STRENGTHS -->
+<section id="strengths">
+  <div class="wrap" style="padding:0">
+    <div class="shead"><span class="sl">[02] STRENGTHS</span><h2>選ばれ続ける、<span class="red">5つの理由。</span></h2></div>
+  </div>
+  <div class="wrap" style="padding:0">
+    <div class="srow"><span class="sn">01</span><h3>ワンストップ対応力</h3><p>運送＋倉庫＋重量物＋建設＋整備をグループ内で完結。手間・コスト・連携ロスを一掃。</p><span class="chip">One window</span></div>
+    <div class="srow"><span class="sn">02</span><h3>食品・低温物流</h3><p>保有車両の約7割が冷蔵・冷凍対応。大手食品メーカーと全国唯一の本社直接契約の実績。</p><span class="chip">Cold 70%</span></div>
+    <div class="srow"><span class="sn">03</span><h3>難物の専門性</h3><p>花卉（鮮度管理）、精密機器（振動対策）など、一般が敬遠する品目に対応。</p><span class="chip">Hard cargo</span></div>
+    <div class="srow"><span class="sn">04</span><h3>全国ネットワーク</h3><p>茨城〜中国・四国の自社倉庫網で在庫を分散。リードタイム短縮とBCPに貢献。</p><span class="chip">10 bases</span></div>
+    <div class="srow"><span class="sn">05</span><h3>「断らない」機動力</h3><p>現金経営の財務体力を背景に、未経験の案件も即応。スピードこそ付加価値。</p><span class="chip">Speed</span></div>
+  </div>
+</section>
+
+<!-- FLAGSHIP -->
+<section id="flag">
+  <div class="wrap" style="padding:0">
+    <div class="shead"><span class="sl">[03] FLAGSHIP</span><h2>評価を変えた、<span class="red">旗艦拠点。</span></h2></div>
+  </div>
+  <div class="wrap" style="padding:0">
+    <div class="flag-grid">
+      <div class="flag-photo"><img src="assets/center.jpg" alt="大阪物流センター"><span class="pn">OSAKA / 2021</span></div>
+      <div class="flag-text">
+        <h3>大阪物流センター</h3>
+        <p>南阪奈道路・三原東ICから約1分。大型トラック約120台が並ぶ52,800㎡の大規模拠点。給油スタンド・大型洗車機・太陽光発電を完備。竣工後、銀行・取引先の評価が一変した、丸進の“顔”。</p>
+        <div class="flag-spec">
+          <div class="row"><span class="k">SITE AREA</span><span class="v">52,800<small>㎡</small></span></div>
+          <div class="row"><span class="k">TRUCK PARKING</span><span class="v">約120<small>台</small></span></div>
+          <div class="row"><span class="k">ACCESS</span><span class="v">IC 約1<small>分</small></span></div>
+          <div class="row"><span class="k">ENERGY</span><span class="v" style="font-size:18px">太陽光発電</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BUSINESS -->
+<section id="biz">
+  <div class="wrap" style="padding:0">
+    <div class="shead"><span class="sl">[04] BUSINESS</span><h2>領域を、<span class="red">限定しない。</span></h2></div>
+  </div>
+  <div class="wrap" style="padding:0">
+    <div class="biz">
+      <div class="bcell"><div class="bn">01 / TRANSPORT</div><h3>運送事業</h3><ul><li>一般輸送事業部</li><li>軽貨物運送事業部</li><li>ネットワーク事業部</li></ul></div>
+      <div class="bcell"><div class="bn">02 / LOGISTICS</div><h3>物流事業</h3><ul><li>花卉物流事業部</li><li>物流倉庫事業部</li><li>国際事業部</li></ul></div>
+      <div class="bcell"><div class="bn">03 / CONSTRUCTION</div><h3>建設・工事</h3><ul><li>建設事業部</li><li>重量機工事業部</li><li>重量物搬出入・据付</li></ul></div>
+      <div class="bcell"><div class="bn">04 / OTHERS</div><h3>その他</h3><ul><li>環境衛生 ／ 自動車整備</li><li>旅客事業部</li><li>安全管理室</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- RECRUIT -->
+<section id="recruit">
+  <div class="wrap" style="padding:0">
+    <div class="rec-grid">
+      <div class="rec-photo"><img src="assets/driver-portrait.jpg" alt="ドライバー"><span class="cap">DRIVER</span></div>
+      <div class="rec-text">
+        <span class="mlabel">[05] RECRUIT &amp; STABILITY</span>
+        <h3>止まらない供給力を、<br>採用でつくる。</h3>
+        <p class="rl">2024年問題に、丸進は採用・育成で正面から備える。安定した輸送力は、荷主にとっての安心だ。</p>
+        <div class="rfeats">
+          <div class="rfeat"><div class="rt">外国人ドライバー採用</div><div class="rd">特定技能・技能実習等に対応</div></div>
+          <div class="rfeat"><div class="rt">免許取得支援</div><div class="rd">3年勤務で免許代を返金</div></div>
+          <div class="rfeat"><div class="rt">家賃補助</div><div class="rd">入社半年の住まいサポート</div></div>
+          <div class="rfeat"><div class="rt">職場認証</div><div class="rd">SDGs宣言を取得</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHOTO GRID -->
+<section id="field">
+  <div class="wrap" style="padding:0">
+    <div class="shead"><span class="sl">[07] FLEET &amp; FIELD</span><h2>現場と車両、<span class="red">そのまま。</span></h2></div>
+  </div>
+  <div class="wrap" style="padding:0">
+    <div class="pgrid">
+      <div class="pcell"><span class="pi">01</span><img src="assets/fleet-hero.jpg" alt="車両"><span class="pl">ISUZU FORWARD</span></div>
+      <div class="pcell"><span class="pi">02</span><img src="assets/warehouse-worker.jpg" alt="倉庫作業"><span class="pl">COLD STORAGE</span></div>
+      <div class="pcell"><span class="pi">03</span><img src="assets/fleet-row.jpg" alt="車両群"><span class="pl">FLEET / 500</span></div>
+      <div class="pcell"><span class="pi">04</span><img src="assets/sign.jpg" alt="サイン"><span class="pl">OSAKA SIGN</span></div>
+      <div class="pcell"><span class="pi">05</span><img src="assets/driver-cab.jpg" alt="ドライバー"><span class="pl">DRIVER</span></div>
+      <div class="pcell"><span class="pi">06</span><img src="assets/washer.jpg" alt="洗車機"><span class="pl">WASH BAY</span></div>
+      <div class="pcell"><span class="pi">07</span><img src="assets/brand-side.jpg" alt="冷蔵冷凍車"><span class="pl">REEFER / 70%</span></div>
+      <div class="pcell"><span class="pi">08</span><img src="assets/team.jpg" alt="チーム"><span class="pl">TEAM</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section id="news">
+  <div class="wrap" style="padding:0">
+    <div class="shead"><span class="sl">[06] NEWS</span><h2>お知らせ</h2></div>
+  </div>
+  <div class="wrap" style="padding:0">
+    <div class="nlist">
+      <a class="nitem"><time>2026.05.18</time><span class="cat">Event</span><span class="t">ハコプロ セミナー＆交流会に参加しました</span><span class="ar">→</span></a>
+      <a class="nitem"><time>2025.12.18</time><span class="cat">Topics</span><span class="t">第12回 丸進グループ ゴルフ大会を開催しました</span><span class="ar">→</span></a>
+      <a class="nitem"><time>2025.10.01</time><span class="cat">Recruit</span><span class="t">外国人ドライバー採用に関する説明会のご案内</span><span class="ar">→</span></a>
+      <a class="nitem"><time>2025.06.01</time><span class="cat">Business</span><span class="t">大阪物流センターの稼働状況についてご報告します</span><span class="ar">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="cta">
+  <span class="mlabel">[ Contact ]</span>
+  <h2>その荷物、丸進が動かす。</h2>
+  <p>運送・保管・重量物・建設のご相談は、ワンストップで。</p>
+  <div class="cta-actions"><a href="#">お問い合わせ →</a><a href="#">TEL 072-782-5553</a></div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-top">
+    <div>
+      <img src="assets/logo-white.png" class="foot-logo" alt="丸進運輸株式会社">
+      <div style="line-height:1.9;color:#8a8a82">〒664-0842　兵庫県伊丹市森本8丁目104番地<br>TEL 072-782-5553 / FAX 072-782-5554<br>創業1969 / 資本金1億円 / 従業員600名</div>
+    </div>
+    <div class="foot-col"><h4>Business</h4><a href="#">運送事業</a><a href="#">物流事業</a><a href="#">建設・工事</a><a href="#">国際事業</a></div>
+    <div class="foot-col"><h4>Company</h4><a href="#">会社概要</a><a href="#">沿革</a><a href="#">採用情報</a><a href="#">お問い合わせ</a></div>
+  </div>
+  <div class="foot-bottom"><span>© 2026 MARUSHIN TRANSPORTATION CO.,LTD.</span><span>DESIGN B — SWISS / BRUTALIST</span></div>
+</footer>
+
+<script>
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+function countUp(el){var t=+el.dataset.count,d=1500,s=null;function step(ts){if(!s)s=ts;var p=Math.min((ts-s)/d,1);var e=1-Math.pow(1-p,3);el.textContent=Math.round(t*e).toLocaleString();if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);}
+var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){countUp(e.target);io2.unobserve(e.target);}});},{threshold:.6});
+document.querySelectorAll('[data-count]').forEach(function(el){io2.observe(el);});
+</script>
+</body>
+</html>

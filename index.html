@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>丸進運輸様｜トップページ デザイン比較（3案）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e9e7e2; --panel:#fff; --ink:#1d2733; --muted:#6b7480; --line:#dcd8d0;
+  --red:#e0221b; --sans:"Noto Sans JP",system-ui,sans-serif; --serif:"Noto Serif JP",serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.8;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.top{max-width:1680px;margin:0 auto;padding:44px 40px 24px}
+.kick{font-size:12px;letter-spacing:.28em;font-weight:700;color:var(--red)}
+.top h1{font-family:var(--serif);font-weight:900;font-size:36px;margin:12px 0 14px;letter-spacing:.01em}
+.top p.lead{color:var(--muted);max-width:64em;font-size:15px}
+.sysbar{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:30px;padding:8px 16px;font-size:12.5px;font-weight:500}
+.sw{width:14px;height:14px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.08)}
+
+.grid{max-width:1680px;margin:0 auto;padding:18px 40px 70px;display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.col{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 24px 50px -34px rgba(0,0,0,.3)}
+.col-head{padding:24px 26px 20px;border-bottom:1px solid var(--line)}
+.badge{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;background:var(--ink);color:#fff;font-family:var(--serif);font-weight:900;font-size:18px;float:left;margin-right:14px}
+.col-head h2{font-size:19px;font-weight:700;line-height:1.4}
+.col-head .tone{font-size:12.5px;color:var(--muted);margin-top:2px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px;clear:both}
+.tag{font-size:11px;font-weight:700;padding:5px 11px;border-radius:20px;background:#f1efea;color:#4a5460}
+.tag.hero{background:#fde9e8;color:var(--red)}
+.win{margin:0;background:#cfcabf;border-top:1px solid var(--line)}
+.chrome{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#f4f2ee;border-bottom:1px solid var(--line)}
+.dot{width:11px;height:11px;border-radius:50%}
+.dot.r{background:#ec6a5e}.dot.y{background:#f4be4f}.dot.g{background:#61c554}
+.url{margin-left:10px;flex:1;background:#fff;border:1px solid var(--line);border-radius:6px;font-size:11px;color:#8a93a0;padding:5px 12px;font-family:var(--sans)}
+.frame-clip{position:relative;height:520px;overflow:hidden;background:#fff}
+.frame-clip iframe{border:0;position:absolute;top:0;left:0;transform-origin:top left}
+.frame-fade{position:absolute;left:0;right:0;bottom:0;height:80px;background:linear-gradient(transparent,rgba(255,255,255,.0));pointer-events:none}
+.col-foot{padding:18px 26px 22px;display:flex;flex-direction:column;gap:14px;margin-top:auto}
+.diff{font-size:12.5px;color:var(--muted);line-height:1.7}
+.diff b{color:var(--ink);font-weight:700}
+.open{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--red);color:#fff;font-weight:700;font-size:14px;padding:13px 0;border-radius:8px;transition:.2s}
+.open:hover{background:#b3160f}
+.note{max-width:1680px;margin:0 auto;padding:0 40px 60px;color:var(--muted);font-size:13px}
+@media(max-width:1180px){.grid{grid-template-columns:1fr;max-width:560px}}
+</style>
+</head>
+<body>
+<div class="top">
+  <span class="kick">MARUSHIN TRANSPORTATION ／ HP RENEWAL</span>
+  <h1>トップページ デザイン比較 — 3案</h1>
+  <p class="lead">「会社の実力と現状サイトのギャップを埋める」を主眼に、<b>美意識のはっきり異なる3方向</b>を、最近のWebトレンドを織り込んで制作しました。ブランドカラー（ロゴの赤 #E0221B）と実写真（大阪物流センター・伊丹営業所）は全案共通。スクロール時のフェードイン・数字のカウントアップ・ティッカー等の動きも各案に実装しています。各案の下のボタンから、全画面で全体・動きをご確認ください。</p>
+  <div class="sysbar">
+    <span class="chip"><span class="sw" style="background:#e0221b"></span>ブランドレッド #E0221B（共通）</span>
+    <span class="chip">A：和紙のような淡色 × 明朝・縦組み</span>
+    <span class="chip">B：黒 × 白 × 赤のブルータリスト</span>
+    <span class="chip">C：ダーク × シアンの没入型</span>
+    <span class="chip">共通訴求：146億・500台・拠点10・冷凍冷蔵7割</span>
+  </div>
+</div>
+
+<div class="grid">
+
+  <!-- A -->
+  <div class="col">
+    <div class="col-head">
+      <span class="badge">A</span>
+      <h2>和エディトリアル</h2>
+      <div class="tone">縦組み見出し × 余白 × 明朝の品格</div>
+      <div class="tags">
+        <span class="tag hero">HERO：理念「断らない」＋数字</span>
+        <span class="tag">縦書きタイポ（タテ組み）</span>
+        <span class="tag">Shippori Mincho</span>
+      </div>
+    </div>
+    <div class="win">
+      <div class="chrome"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="url">marushin-unyu.co.jp</span></div>
+      <div class="frame-clip"><iframe data-src="design-a.html" title="Design A"></iframe></div>
+    </div>
+    <div class="col-foot">
+      <div class="diff"><b>トレンド：</b>縦組みタイポグラフィ・誌面的グリッド・大きな余白。和の品格と漢数字（壱弐参…）で“歴史ある総合物流”の格を表現しつつ、数字はカウントアップで現代的に。</div>
+      <a class="open" href="design-a.html" target="_blank">全画面で開く →</a>
+    </div>
+  </div>
+
+  <!-- B -->
+  <div class="col">
+    <div class="col-head">
+      <span class="badge">B</span>
+      <h2>スイス／ブルータリスト</h2>
+      <div class="tone">極太ゴシック × 可視グリッド × 等幅ラベル</div>
+      <div class="tags">
+        <span class="tag hero">HERO：ワンストップ＋流れるティッカー</span>
+        <span class="tag">黒×白×赤</span>
+        <span class="tag">グラフィック/キネティック</span>
+      </div>
+    </div>
+    <div class="win">
+      <div class="chrome"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="url">marushin-unyu.co.jp</span></div>
+      <div class="frame-clip"><iframe data-src="design-b.html" title="Design B"></iframe></div>
+    </div>
+    <div class="col-foot">
+      <div class="diff"><b>トレンド：</b>上部に実績が流れるティッカー、罫線で区切るスイス・グリッド、等幅フォントのラベル。情報量の多い物流企業を“整理された強さ”で見せる、最もエッジの効いた案。</div>
+      <a class="open" href="design-b.html" target="_blank">全画面で開く →</a>
+    </div>
+  </div>
+
+  <!-- C -->
+  <div class="col">
+    <div class="col-head">
+      <span class="badge">C</span>
+      <h2>シネマティック・ダーク</h2>
+      <div class="tone">全画面写真 × bentoグリッド × カウントアップ</div>
+      <div class="tags">
+        <span class="tag hero">HERO：大阪物流センター（没入）</span>
+        <span class="tag">ガラスのbento</span>
+        <span class="tag">ダーク＋シアン</span>
+      </div>
+    </div>
+    <div class="win">
+      <div class="chrome"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="url">marushin-unyu.co.jp</span></div>
+      <div class="frame-clip"><iframe data-src="design-c.html" title="Design C"></iframe></div>
+    </div>
+    <div class="col-foot">
+      <div class="diff"><b>トレンド：</b>全画面写真にゆっくりズーム（Ken Burns）、ガラス質のbentoグリッド、シアンのグロー。数字はカウントアップ。最も“先進・プレミアム”に振った没入型。</div>
+      <a class="open" href="design-c.html" target="_blank">全画面で開く →</a>
+    </div>
+  </div>
+
+</div>
+
+<div class="note">※ プレビューは各案の上部（ヒーロー〜冒頭セクション）を表示しています。配色・写真・コピーはこの後すべて差し替え・調整可能です。気になった案・要素（このトーン、このヒーロー、この見せ方 等）を教えていただければ、絞り込み・ミックスして仕上げます。</div>
+
+<script>
+// scale each preview iframe to fit its column, render at desktop width
+var NATIVE = 1366;
+function fit(){
+  document.querySelectorAll('.frame-clip').forEach(function(clip){
+    var ifr = clip.querySelector('iframe');
+    var w = clip.clientWidth;
+    var scale = w / NATIVE;
+    var h = clip.clientHeight;
+    ifr.style.width = NATIVE + 'px';
+    ifr.style.height = Math.ceil(h / scale) + 'px';
+    ifr.style.transform = 'scale(' + scale + ')';
+    if(!ifr.src && ifr.dataset.src) ifr.src = ifr.dataset.src;
+  });
+}
+window.addEventListener('resize', fit);
+window.addEventListener('load', fit);
+fit();
+</script>
+</body>
+</html>
